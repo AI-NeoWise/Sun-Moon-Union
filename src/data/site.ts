@@ -31,6 +31,7 @@ export const footerColumns = [
     title: "开源",
     links: [
       { label: "全部项目", href: "/projects/" },
+      { label: "oh-my-ppt", href: "/projects/oh-my-ppt/" },
       { label: "Lumen UI", href: "/projects/lumen-ui/" },
       { label: "Relay", href: "/projects/relay/" },
       { label: "Tide", href: "/projects/tide/" },

@@ -35,7 +35,7 @@ src/
                   CollaborationTabs、CTASection、FAQ、CodeWindow、CopyButton 等
   data/
     site.ts       站点信息（邮箱、GitHub、域名、导航）
-    projects.ts   开源项目数据（6 个示例项目）
+    projects.ts   开源项目数据（oh-my-ppt 为真实仓库，其余 6 个为示例项目）
     content.ts    联盟原则、公约、FAQ、协作方式、加入流程等文案
   layouts/
     BaseLayout.astro  HTML 外壳、SEO、主题切换、移动菜单、滚动 reveal 脚本
