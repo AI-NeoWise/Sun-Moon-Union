@@ -7,10 +7,14 @@ import ProjectCard from "../components/ProjectCard.astro";
 import CollaborationTabs from "../components/CollaborationTabs.astro";
 import FAQ from "../components/FAQ.astro";
 import CTASection from "../components/CTASection.astro";
-import { featuredProjects, projectStats } from "../data/projects";
+import { getProjects, getProjectStats } from "../data/projects";
 import { principles, stats, steps, personas, faqs } from "../data/content";
 import { site } from "../data/site";
 import { withBase } from "../lib/paths";
+
+const allProjects = await getProjects();
+const featuredProjects = allProjects.filter((project) => project.featured);
+const projectStats = getProjectStats(allProjects);
 
 const fields = [
   "AI 工程化",

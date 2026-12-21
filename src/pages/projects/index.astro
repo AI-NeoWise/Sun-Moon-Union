@@ -2,12 +2,15 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Icon from "../../components/Icon.astro";
 import ProjectCard from "../../components/ProjectCard.astro";
-import { categories, projects, projectStats } from "../../data/projects";
+import { categories, getProjects, getProjectStats } from "../../data/projects";
 import { site } from "../../data/site";
 import { withBase } from "../../lib/paths";
 
+const projects = await getProjects();
+const projectStats = getProjectStats(projects);
+
 const description =
-  "日月联盟开源项目：Lumen UI 组件库、Relay 模型网关、Tide 文档站、Atlas 发布面板、Prism 遥测清洗层与 Orbit 工作流引擎。可自托管、可替换、可带走。";
+  "日月联盟开源项目：oh-my-ppt 演示工具、Lumen UI 组件库、Relay 模型网关、Tide 文档站、Atlas 发布面板、Prism 遥测清洗层与 Orbit 工作流引擎。可自托管、可替换、可带走。";
 
 const counts = Object.fromEntries(
   categories.map((category) => [

@@ -30,12 +30,17 @@ npm run check     # Astro + TypeScript 类型检查
 ## 目录结构
 
 ```
+projects/         每个开源项目一个目录，README.md 为项目介绍（frontmatter + Markdown 正文）
+  oh-my-ppt/README.md
+  lumen-ui/README.md
+  ...
 src/
+  content.config.ts  项目内容集合的 schema 与 glob loader（读取 projects/<slug>/README.md）
   components/     Header、Footer、ProjectCard、ProjectArt、HeroNetwork、
                   CollaborationTabs、CTASection、FAQ、CodeWindow、CopyButton 等
   data/
     site.ts       站点信息（邮箱、GitHub、域名、导航）
-    projects.ts   开源项目数据（oh-my-ppt 为真实仓库，其余 6 个为示例项目）
+    projects.ts   从内容集合读取项目的类型与辅助函数（排序、统计）
     content.ts    联盟原则、公约、FAQ、协作方式、加入流程等文案
   layouts/
     BaseLayout.astro  HTML 外壳、SEO、主题切换、移动菜单、滚动 reveal 脚本
@@ -49,6 +54,15 @@ public/
 scripts/
   generate-og.mjs 用 sharp 从 SVG 生成 public/og.png
 ```
+
+## 新增或修改开源项目
+
+每个项目对应 `projects/<slug>/README.md`：
+
+- **frontmatter**：结构化信息，包括 `name`、`tagline`、`summary`、`category`、`tags`、`language`、`license`、`status`、`version`、`updated`、`since`、`accent`、`accentSoft`、`repo`、`install`、`installLang`、`order`（排序，越小越靠前）、`featured`（是否在首页推介）、`highlights`、`roadmap`、`contribute`。
+- **正文**：Markdown 格式的项目介绍，渲染在详情页「为什么做它」区块，支持段落、列表、加粗、行内代码与链接。
+- 字段校验规则见 `src/content.config.ts`，类型写错时 `npm run build` 会直接报错。
+- 新增项目后，在 `src/components/ProjectArt.astro` 中为对应 `slug` 添加封面（或复用现有样式），并视需要更新 `src/data/site.ts` 页脚链接。
 
 ## 部署（GitHub Pages）
 
@@ -70,7 +84,7 @@ $env:SITE_URL="https://ai-neowise.github.io"; $env:BASE_PATH="/Sun-Moon-Union/";
 仓库内的项目、成员角色、公约条款、FAQ 与统计数字均为**示例内容**，上线前请替换：
 
 - 站点域名、邮箱、GitHub 地址：`src/data/site.ts`（同时修改 `astro.config.mjs` 中的 `site`）
-- 开源项目：`src/data/projects.ts`（字段含 `slug`、分类、状态、标签、版本、许可证、特性、路线图等）
+- 开源项目：`projects/<slug>/README.md`（oh-my-ppt 为真实仓库，其余 6 个为示例项目）
 - 页面文案与 FAQ：`src/data/content.ts`
 - 首页与各页的硬编码文案：对应 `src/pages/*.astro`
 - 项目封面为 `ProjectArt.astro` 中的原创 SVG，新增项目时需补充对应 `slug` 的封面或复用现有样式
