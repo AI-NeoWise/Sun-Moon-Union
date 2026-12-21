@@ -7,7 +7,7 @@ import { joinCriteria, joinSteps } from "../data/content";
 import { site } from "../data/site";
 
 const description =
-  "申请加入日月联盟：不收取会员费，不要求股权或知识产权。填写几分钟的申请信息，或直接写信到 hello@sunmoonunion.org，我们会安排一次 30 分钟的线上交流。";
+  "申请加入日月联盟：不收取会员费，不要求股权或知识产权。填写几分钟的申请信息，或直接写信到 hl8org@gmail.com，我们会安排一次 30 分钟的线上交流。";
 ---
 
 <BaseLayout title="申请加入" description={description}>
@@ -241,7 +241,7 @@ const description =
   const form = document.querySelector<HTMLFormElement>("[data-apply-form]");
 
   if (form) {
-    const email = form.dataset.email ?? "hello@sunmoonunion.org";
+    const email = form.dataset.email ?? "hl8org@gmail.com";
     const statusBox = form.querySelector<HTMLElement>("[data-apply-status]");
     const statusText = form.querySelector<HTMLElement>("[data-apply-status-text]");
     const statusLink = form.querySelector<HTMLAnchorElement>("[data-apply-link]");

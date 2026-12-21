@@ -6,7 +6,7 @@ export const site = {
   description:
     "日月联盟（Sun-Moon Union）是一个技术交流与商业合作社区。我们主张产品与知识产权独立、流量共享，连接独立开发者、开源项目与小产品团队。",
   url: "https://sunmoonunion.org",
-  email: "hello@sunmoonunion.org",
+  email: "hl8org@gmail.com",
   github: "https://github.com/sun-moon-union",
   ogImage: "/og.png",
 } as const;
@@ -42,7 +42,7 @@ export const footerColumns = [
       { label: "申请加入", href: "/join/" },
       { label: "协作方式", href: "/#collaborate" },
       { label: "开源共建", href: "/projects/#contribute" },
-      { label: "写信给我们", href: "mailto:hello@sunmoonunion.org" },
+      { label: "写信给我们", href: "mailto:hl8org@gmail.com" },
     ],
   },
 ] as const;

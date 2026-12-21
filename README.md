@@ -81,7 +81,7 @@ $env:SITE_URL="https://ai-neowise.github.io"; $env:BASE_PATH="/Sun-Moon-Union/";
 - 字体自托管：`Inter Variable`、`Noto Sans SC Variable`、`Noto Serif SC Variable`、`IBM Plex Mono`。
 - 主色为靛蓝 `#4256c9` 与暖阳橙 `#e3952b`；浅色底 `#f6f4ef`，深色底 `#090b13`。
 - 交互均为原生脚本：移动菜单、滚动 reveal、协作方式 tabs、项目筛选、复制按钮、申请表单生成 `mailto:`。
-- 申请表单不发送任何网络请求，只在本地校验并生成邮件内容（`mailto:hello@sunmoonunion.org`）。
+- 申请表单不发送任何网络请求，只在本地校验并生成邮件内容（`mailto:hl8org@gmail.com`）。
 
 ## 重新生成 OG 图
 
