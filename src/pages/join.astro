@@ -1,0 +1,771 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import CopyButton from "../components/CopyButton.astro";
+import { joinCriteria, joinSteps } from "../data/content";
+import { site } from "../data/site";
+
+const description =
+  "申请加入日月联盟：不收取会员费，不要求股权或知识产权。填写几分钟的申请信息，或直接写信到 hello@sunmoonunion.org，我们会安排一次 30 分钟的线上交流。";
+---
+
+<BaseLayout title="申请加入" description={description}>
+  <section class="page-hero join-hero">
+    <div class="container">
+      <div class="page-hero__copy" data-reveal>
+        <p class="eyebrow reveal"><span class="eyebrow__dot"></span>申请加入 / JOIN US</p>
+        <h1 class="page-hero__title reveal" style="--reveal-delay: 70ms">
+          <span>先聊一次，</span>
+          <span class="is-muted">再一起走。</span>
+        </h1>
+        <p class="page-hero__lead reveal" style="--reveal-delay: 140ms">
+          日月联盟不收取会员费，也不以股权或知识产权作为加入条件。我们更在意的是：你在认真做什么，以及我们希望怎样彼此帮忙。
+        </p>
+        <div class="page-hero__actions reveal" style="--reveal-delay: 200ms">
+          <a class="btn btn--primary" href="#apply">
+            填写申请
+            <Icon name="arrow-right" class="btn__icon btn__icon--arrow" />
+          </a>
+          <a class="text-link" href="#process">
+            先看看加入流程
+            <Icon name="arrow-right" class="text-link__icon" />
+          </a>
+        </div>
+        <nav class="page-hero__pills reveal" aria-label="本页目录" style="--reveal-delay: 250ms">
+          <a href="#criteria"><Icon name="target" size={14} />申请条件</a>
+          <a href="#process"><Icon name="repeat" size={14} />加入流程</a>
+          <a href="#apply"><Icon name="send" size={14} />填写申请</a>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <div class="home-sections join-sections">
+    <!-- Criteria --------------------------------------------------------- -->
+    <section class="join-criteria" id="criteria" aria-labelledby="criteria-title">
+      <div class="container">
+        <SectionHeading
+          eyebrow="申请条件 / WHO FITS"
+          title="我们更在意，"
+          muted="这几件事。"
+          id="criteria-title"
+        />
+        <p class="lead join-lead reveal" data-reveal>
+          条件不是门槛，而是一张地图——帮我们判断彼此是否适合一起走。如果你不确定，先写信来聊，我们更相信一次真诚的对话。
+        </p>
+        <div class="criteria__grid">
+          {
+            joinCriteria.map((criterion, index) => (
+              <article class="criterion reveal" data-reveal style={`--reveal-delay: ${index * 70}ms`}>
+                <div class="criterion__top">
+                  <span class="criterion__index" aria-hidden="true">0{index + 1}</span>
+                  <span class="criterion__dot" aria-hidden="true"></span>
+                </div>
+                <h3 class="criterion__title">{criterion.title}</h3>
+                <p class="criterion__body">{criterion.body}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Process ---------------------------------------------------------- -->
+    <section class="join-process" id="process" aria-labelledby="process-title">
+      <div class="container">
+        <SectionHeading
+          eyebrow="加入流程 / PROCESS"
+          title="四步，"
+          muted="从认识到并肩。"
+          id="process-title"
+        />
+        <ol class="join-steps">
+          {
+            joinSteps.map((step, index) => (
+              <li class="join-step reveal" data-reveal style={`--reveal-delay: ${index * 80}ms`}>
+                <span class="join-step__num" aria-hidden="true">{step.index}</span>
+                <h3 class="join-step__title">{step.title}</h3>
+                <p class="join-step__body">{step.body}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <!-- Apply ------------------------------------------------------------ -->
+    <section class="apply" id="apply" aria-labelledby="apply-title">
+      <div class="container apply__grid">
+        <div class="apply__intro" data-reveal>
+          <p class="eyebrow reveal"><span class="eyebrow__dot"></span>申请加入 / APPLY</p>
+          <h2 class="apply__title reveal" id="apply-title" style="--reveal-delay: 60ms">
+            <span>用几分钟，</span>
+            <span class="is-muted">介绍你和你的项目。</span>
+          </h2>
+          <p class="apply__body reveal" style="--reveal-delay: 110ms">
+            填写后点击「生成申请邮件」，我们会自动打开你的邮件客户端并整理好内容。没有配置邮件客户端也没关系，可以复制内容，直接发送到我们的邮箱。
+          </p>
+
+          <div class="apply-contact reveal" style="--reveal-delay: 160ms">
+            <p class="mono-label">直接写信 / EMAIL US</p>
+            <div class="apply-contact__mail">
+              <a href={`mailto:${site.email}`}>{site.email}</a>
+              <CopyButton value={site.email} label="复制邮箱地址" />
+            </div>
+            <p class="apply-contact__note">
+              通常会在 3 个工作日内回复。联盟不收取会员费，也不要求让渡股权或知识产权。
+            </p>
+          </div>
+        </div>
+
+        <form class="apply-form reveal" data-apply-form data-email={site.email} data-reveal>
+          <div class="form-row">
+            <div class="field">
+              <label for="apply-name">称呼 <span class="field__req">必填</span></label>
+              <input
+                id="apply-name"
+                name="name"
+                type="text"
+                autocomplete="name"
+                placeholder="怎么称呼你"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="apply-email">邮箱 <span class="field__req">必填</span></label>
+              <input
+                id="apply-email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                placeholder="name@example.com"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="apply-project">产品 / 项目名称 <span class="field__req">必填</span></label>
+              <input
+                id="apply-project"
+                name="project"
+                type="text"
+                placeholder="你正在做的产品、服务或开源项目"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="apply-role">你的角色 <span class="field__req">必填</span></label>
+              <select id="apply-role" name="role" required>
+                <option value="" selected disabled>请选择你的角色</option>
+                <option value="独立开发者">独立开发者</option>
+                <option value="开源 Maintainer">开源 Maintainer</option>
+                <option value="小产品团队">小产品团队</option>
+                <option value="垂直服务团队">垂直服务团队</option>
+                <option value="其他">其他</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="apply-link">项目链接 <span class="field__opt">选填</span></label>
+            <input
+              id="apply-link"
+              name="link"
+              type="url"
+              inputmode="url"
+              placeholder="https://"
+            />
+          </div>
+
+          <fieldset class="field field--checks">
+            <legend>感兴趣的方向 <span class="field__opt">可多选</span></legend>
+            <div class="check-group">
+              <label class="check-chip">
+                <input type="checkbox" name="interest" value="技术交流" />
+                <span><Icon name="code" size={14} />技术交流</span>
+              </label>
+              <label class="check-chip">
+                <input type="checkbox" name="interest" value="商业合作" />
+                <span><Icon name="share" size={14} />商业合作</span>
+              </label>
+              <label class="check-chip">
+                <input type="checkbox" name="interest" value="流量共享" />
+                <span><Icon name="repeat" size={14} />流量共享</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="apply-intro">项目介绍与期待 <span class="field__req">必填</span></label>
+            <textarea
+              id="apply-intro"
+              name="intro"
+              rows="5"
+              placeholder="你在解决什么问题？现在做到哪一步了？希望从联盟获得什么，又愿意分享什么？"
+              required
+            ></textarea>
+          </div>
+
+          <div class="apply-form__actions">
+            <button class="btn btn--primary" type="submit">
+              <Icon name="send" size={16} />
+              生成申请邮件
+            </button>
+            <button class="btn btn--ghost" type="button" data-copy-application>
+              复制申请内容
+            </button>
+          </div>
+
+          <div class="form-status" data-apply-status role="status" aria-live="polite" hidden>
+            <span data-apply-status-text></span>
+            <a class="text-link" data-apply-link href={`mailto:${site.email}`} hidden>
+              打开邮件客户端
+              <Icon name="arrow-up-right" size={15} />
+            </a>
+          </div>
+
+          <p class="apply-form__privacy">
+            <Icon name="lock" size={13} />
+            这些信息只用于联盟加入申请，不会用于营销或提供给第三方。
+          </p>
+        </form>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("[data-apply-form]");
+
+  if (form) {
+    const email = form.dataset.email ?? "hello@sunmoonunion.org";
+    const statusBox = form.querySelector<HTMLElement>("[data-apply-status]");
+    const statusText = form.querySelector<HTMLElement>("[data-apply-status-text]");
+    const statusLink = form.querySelector<HTMLAnchorElement>("[data-apply-link]");
+    const copyButton = form.querySelector<HTMLButtonElement>("[data-copy-application]");
+
+    const buildMessage = () => {
+      const data = new FormData(form);
+      const get = (key: string) => String(data.get(key) ?? "").trim();
+      const interests = data.getAll("interest").map(String);
+      const subject = `申请加入日月联盟 — ${get("name") || "未填写称呼"} / ${get("project") || "未填写项目"}`;
+      const body = [
+        `称呼：${get("name")}`,
+        `邮箱：${get("email")}`,
+        `角色：${get("role")}`,
+        `产品 / 项目：${get("project")}`,
+        `项目链接：${get("link") || "未填写"}`,
+        `感兴趣的方向：${interests.length ? interests.join("、") : "暂未选择"}`,
+        "",
+        "项目介绍与期待：",
+        get("intro"),
+      ].join("\n");
+      return {
+        subject,
+        body,
+        mailto: `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+      };
+    };
+
+    const showStatus = (message: string, mailto?: string) => {
+      if (!statusBox || !statusText) return;
+      statusText.textContent = message;
+      statusBox.hidden = false;
+      if (statusLink) {
+        if (mailto) {
+          statusLink.href = mailto;
+          statusLink.hidden = false;
+        } else {
+          statusLink.hidden = true;
+        }
+      }
+    };
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const { mailto, subject } = buildMessage();
+      showStatus(
+        `已生成申请邮件「${subject}」，正在打开邮件客户端。如果没有自动弹出，请点击下方链接，或复制内容后发送到 ${email}。`,
+        mailto,
+      );
+      window.location.href = mailto;
+    });
+
+    copyButton?.addEventListener("click", async () => {
+      const { subject, body } = buildMessage();
+      const text = `收件人：${email}\n主题：${subject}\n\n${body}`;
+      const original = copyButton.textContent ?? "复制申请内容";
+
+      const copyText = async (value: string) => {
+        try {
+          await navigator.clipboard.writeText(value);
+          return true;
+        } catch {
+          const area = document.createElement("textarea");
+          area.value = value;
+          area.setAttribute("readonly", "");
+          area.style.position = "fixed";
+          area.style.opacity = "0";
+          document.body.appendChild(area);
+          area.select();
+          const ok = document.execCommand("copy");
+          area.remove();
+          return ok;
+        }
+      };
+
+      const ok = await copyText(text);
+      if (ok) {
+        copyButton.textContent = "已复制到剪贴板";
+        showStatus(`申请内容已复制。粘贴到邮件里，发送到 ${email} 即可。`);
+        window.setTimeout(() => {
+          copyButton.textContent = original;
+        }, 2000);
+      } else {
+        showStatus(`复制失败。请手动选择内容，或直接写信到 ${email}。`);
+      }
+    });
+  }
+</script>
+
+<style>
+  .join-lead {
+    margin-top: 1.25rem;
+  }
+
+  /* Criteria ------------------------------------------------------------- */
+
+  .criteria__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .criterion {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding: 1.55rem 1.5rem 1.6rem;
+    border-radius: var(--radius-lg);
+    background: var(--surface-raised);
+    box-shadow: inset 0 0 0 1px var(--line);
+    transition:
+      transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+      box-shadow 0.35s ease;
+  }
+
+  .criterion:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      inset 0 0 0 1px color-mix(in oklab, var(--accent) 26%, var(--line)),
+      var(--shadow-card);
+  }
+
+  .criterion__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.35rem;
+  }
+
+  .criterion__index {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+  }
+
+  .criterion__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--sun);
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--sun) 16%, transparent);
+  }
+
+  .criterion:nth-child(even) .criterion__index {
+    color: color-mix(in oklab, var(--sun) 78%, var(--ink));
+  }
+
+  .criterion:nth-child(even) .criterion__dot {
+    background: var(--accent);
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 14%, transparent);
+  }
+
+  .criterion__title {
+    font-size: 1.22rem;
+    line-height: 1.38;
+  }
+
+  .criterion__body {
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: var(--muted);
+  }
+
+  /* Process -------------------------------------------------------------- */
+
+  .join-steps {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  .join-step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.5rem 1.45rem 1.6rem;
+    border-radius: var(--radius-lg);
+    background: var(--surface-muted);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+
+  .join-step__num {
+    display: inline-flex;
+    width: 2.3rem;
+    height: 2.3rem;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.45rem;
+    border-radius: 50%;
+    background: var(--btn-bg);
+    color: var(--btn-fg);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+
+  .join-step__title {
+    font-size: 1.22rem;
+    line-height: 1.35;
+  }
+
+  .join-step__body {
+    font-size: 0.89rem;
+    line-height: 1.78;
+    color: var(--muted);
+  }
+
+  /* Apply ---------------------------------------------------------------- */
+
+  .apply__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.25rem;
+  }
+
+  .apply__intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.1rem;
+  }
+
+  .apply__title {
+    font-size: clamp(2rem, 4.2vw, 3.15rem);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+
+  .apply__title > span {
+    display: block;
+  }
+
+  .apply__title .is-muted {
+    color: var(--muted);
+  }
+
+  .apply__body {
+    max-width: 34em;
+    font-size: 0.98rem;
+    line-height: 1.88;
+    color: var(--muted);
+  }
+
+  .apply-contact {
+    display: flex;
+    width: 100%;
+    max-width: 26rem;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+    padding: 1.3rem 1.35rem;
+    border-radius: var(--radius-lg);
+    background: var(--surface-muted);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+
+  .apply-contact__mail {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .apply-contact__mail a {
+    font-family: var(--font-mono);
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--ink);
+    transition: color 0.2s ease;
+    overflow-wrap: anywhere;
+  }
+
+  .apply-contact__mail a:hover {
+    color: var(--accent);
+  }
+
+  .apply-contact__note {
+    font-size: 0.84rem;
+    line-height: 1.72;
+    color: var(--muted);
+  }
+
+  .apply-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+    padding: clamp(1.35rem, 3vw, 2.35rem);
+    border-radius: var(--radius-xl);
+    background: var(--surface-raised);
+    box-shadow:
+      inset 0 0 0 1px var(--line),
+      var(--shadow-card);
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.15rem;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.42rem;
+    min-width: 0;
+    border: 0;
+    padding: 0;
+  }
+
+  .field label,
+  .field legend {
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    padding: 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--ink-2);
+  }
+
+  .field__req,
+  .field__opt {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    color: var(--faint);
+  }
+
+  .field__req {
+    color: color-mix(in oklab, var(--sun) 78%, var(--ink));
+  }
+
+  .field input[type="text"],
+  .field input[type="email"],
+  .field input[type="url"],
+  .field select,
+  .field textarea {
+    width: 100%;
+    padding: 0.72rem 0.9rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    background: var(--surface);
+    font-size: 0.93rem;
+    line-height: 1.55;
+    color: var(--ink);
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .field input::placeholder,
+  .field textarea::placeholder {
+    color: var(--faint);
+  }
+
+  .field input:hover,
+  .field select:hover,
+  .field textarea:hover {
+    border-color: color-mix(in oklab, var(--ink) 30%, transparent);
+  }
+
+  .field input:focus-visible,
+  .field select:focus-visible,
+  .field textarea:focus-visible {
+    outline: none;
+    border-color: var(--accent);
+    background: var(--surface-raised);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 18%, transparent);
+  }
+
+  .field textarea {
+    min-height: 8.5rem;
+    resize: vertical;
+  }
+
+  .field--checks {
+    gap: 0.55rem;
+  }
+
+  .check-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .check-chip {
+    position: relative;
+    display: inline-flex;
+    cursor: pointer;
+  }
+
+  .check-chip input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .check-chip span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.48rem 0.9rem;
+    border-radius: 999px;
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--line-strong);
+    font-size: 0.84rem;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--muted);
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .check-chip:hover span {
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 32%, transparent);
+  }
+
+  .check-chip input:checked + span {
+    background: var(--btn-bg);
+    color: var(--btn-fg);
+    box-shadow: none;
+  }
+
+  .check-chip input:focus-visible + span {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .apply-form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.25rem;
+  }
+
+  .form-status {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+    padding: 0.9rem 1rem;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    font-size: 0.86rem;
+    line-height: 1.72;
+    color: var(--ink-2);
+  }
+
+  .form-status[hidden] {
+    display: none;
+  }
+
+  .form-status .text-link[hidden] {
+    display: none;
+  }
+
+  .apply-form__privacy {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.45rem;
+    font-size: 0.78rem;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+
+  .apply-form__privacy :global(svg) {
+    flex: none;
+    margin-top: 0.22rem;
+    color: var(--faint);
+  }
+
+  /* Responsive ----------------------------------------------------------- */
+
+  @media (min-width: 560px) {
+    .form-row {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 680px) {
+    .criteria__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .join-steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .join-steps {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .apply__grid {
+      grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+      gap: clamp(2.5rem, 5vw, 5rem);
+      align-items: start;
+    }
+
+    .apply__intro {
+      position: sticky;
+      top: calc(var(--header-h) + 2rem);
+    }
+  }
+
+  @media (min-width: 1160px) {
+    .criteria__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>

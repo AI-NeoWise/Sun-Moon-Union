@@ -1,0 +1,830 @@
+---
+import Icon from "./Icon.astro";
+import { collaborations } from "../data/content";
+---
+
+<section class="collab" data-tabs aria-label="协作方式">
+  <div class="collab__tabs" role="tablist" aria-label="协作方式">
+    {
+      collaborations.map((item, index) => (
+        <button
+          class:list={["collab__tab", index === 0 && "is-active"]}
+          type="button"
+          role="tab"
+          id={`collab-tab-${item.id}`}
+          aria-controls={`collab-panel-${item.id}`}
+          aria-selected={index === 0 ? "true" : "false"}
+          tabindex={index === 0 ? 0 : -1}
+          data-tab={item.id}
+        >
+          <span class="collab__tab-index">{item.index}</span>
+          <span class="collab__tab-label">{item.title}</span>
+          <span class="collab__tab-en">{item.titleEn}</span>
+          <span class="collab__tab-progress" aria-hidden="true"></span>
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="collab__panels">
+    {
+      collaborations.map((item, index) => (
+        <div
+          class:list={["collab__panel", index === 0 && "is-active"]}
+          role="tabpanel"
+          id={`collab-panel-${item.id}`}
+          aria-labelledby={`collab-tab-${item.id}`}
+          hidden={index !== 0}
+          data-panel={item.id}
+        >
+          <div class="collab__copy">
+            <p class="collab__tagline">{item.tagline}</p>
+            <p class="collab__body">{item.body}</p>
+            <ul class="collab__bullets">
+              {item.bullets.map((bullet) => (
+                <li>
+                  <span class="collab__check" aria-hidden="true">
+                    <Icon name="check" size={13} />
+                  </span>
+                  <span>{bullet}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="collab__visual">
+            {item.visual === "roundtable" && (
+              <div class="cv cv--roundtable tray tray--bloom" aria-hidden="true">
+                <span class="cv__label">WEEKLY ROUNDTABLE · 每周圆桌</span>
+                <div class="cv__ring">
+                  <span class="cv__orbit"></span>
+                  <span class="cv__seat cv__seat--1"><Icon name="code" size={16} /></span>
+                  <span class="cv__seat cv__seat--2"><Icon name="layers" size={16} /></span>
+                  <span class="cv__seat cv__seat--3"><Icon name="terminal" size={16} /></span>
+                  <span class="cv__seat cv__seat--4"><Icon name="git-pull-request" size={16} /></span>
+                  <span class="cv__seat cv__seat--5"><Icon name="compass" size={16} /></span>
+                  <span class="cv__seat cv__seat--6"><Icon name="zap" size={16} /></span>
+                  <span class="cv__hub">
+                    <strong>圆桌</strong>
+                    <small>60 MIN</small>
+                  </span>
+                </div>
+                <div class="cv__chips">
+                  <span class="cv-chip">架构取舍</span>
+                  <span class="cv-chip">性能瓶颈</span>
+                  <span class="cv-chip cv-chip--sun">AI 工程化</span>
+                  <span class="cv-chip">开源维护</span>
+                </div>
+              </div>
+            )}
+
+            {item.visual === "dealroom" && (
+              <div class="cv cv--dealroom tray tray--bloom" aria-hidden="true">
+                <span class="cv__label">JOINT SOLUTION · 联合方案</span>
+                <div class="cv__deal">
+                  <div class="cv-card">
+                    <span class="cv-card__tag">成员 A</span>
+                    <strong>产品团队</strong>
+                    <small>产品 · 交付</small>
+                  </div>
+                  <div class="cv__deal-hub">
+                    <Icon name="share" size={20} />
+                    <strong>联合方案</strong>
+                    <small>同一场景</small>
+                  </div>
+                  <div class="cv-card">
+                    <span class="cv-card__tag cv-card__tag--sun">成员 B</span>
+                    <strong>服务团队</strong>
+                    <small>设计 · 增长</small>
+                  </div>
+                </div>
+                <div class="cv__chips">
+                  <span class="cv-chip">分工</span>
+                  <span class="cv-chip">报价</span>
+                  <span class="cv-chip">分成</span>
+                  <span class="cv-chip cv-chip--strong">各自签约</span>
+                </div>
+              </div>
+            )}
+
+            {item.visual === "flowboard" && (
+              <div class="cv cv--flowboard tray tray--bloom" aria-hidden="true">
+                <span class="cv__label">TRAFFIC LOOP · 流量共享</span>
+                <div class="cv__flow">
+                  <div class="cv-card cv__flow-source">
+                    <span class="cv-card__tag cv-card__tag--sun">你的内容</span>
+                    <strong>好文章 / 好产品</strong>
+                    <small>一次生产</small>
+                  </div>
+                  <span class="cv__flow-arrow"><Icon name="arrow-right" size={18} /></span>
+                  <div class="cv__flow-hub">
+                    <Icon name="share" size={18} />
+                    <strong>联盟渠道</strong>
+                  </div>
+                  <span class="cv__flow-arrow"><Icon name="arrow-right" size={18} /></span>
+                  <div class="cv__flow-targets">
+                    <span class="cv-chip">成员社群</span>
+                    <span class="cv-chip">联合专题</span>
+                    <span class="cv-chip">邮件与官网</span>
+                    <span class="cv-chip cv-chip--sun">活动席位</span>
+                  </div>
+                </div>
+                <div class="cv__flow-foot">
+                  <span><i></i>可追踪链接</span>
+                  <span>按贡献归因</span>
+                  <span>不截流 · 不混算</span>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-tabs]");
+
+  if (root) {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
+    const AUTOPLAY_MS = 7000;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let current = 0;
+    let timer: number | undefined;
+    let paused = false;
+
+    const stop = () => {
+      window.clearInterval(timer);
+      timer = undefined;
+    };
+
+    const restart = () => {
+      stop();
+      if (paused || reduce || tabs.length < 2) return;
+      timer = window.setInterval(() => select(current + 1), AUTOPLAY_MS);
+    };
+
+    const setPaused = (value: boolean) => {
+      paused = value;
+      if (value) {
+        root.dataset.paused = "true";
+        stop();
+      } else {
+        delete root.dataset.paused;
+        restart();
+      }
+    };
+
+    function select(index: number, focus = false) {
+      current = (index + tabs.length) % tabs.length;
+      tabs.forEach((tab, i) => {
+        const active = i === current;
+        tab.setAttribute("aria-selected", String(active));
+        tab.tabIndex = active ? 0 : -1;
+        tab.classList.toggle("is-active", active);
+      });
+      panels.forEach((panel, i) => {
+        const active = i === current;
+        panel.hidden = !active;
+        panel.classList.toggle("is-active", active);
+      });
+      if (focus) tabs[current]?.focus();
+      restart();
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => select(index));
+      tab.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowRight") {
+          event.preventDefault();
+          select(index + 1, true);
+        } else if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          select(index - 1, true);
+        } else if (event.key === "Home") {
+          event.preventDefault();
+          select(0, true);
+        } else if (event.key === "End") {
+          event.preventDefault();
+          select(tabs.length - 1, true);
+        }
+      });
+    });
+
+    root.addEventListener("mouseenter", () => setPaused(true));
+    root.addEventListener("mouseleave", () => {
+      if (!root.contains(document.activeElement)) setPaused(false);
+    });
+    root.addEventListener("focusin", () => setPaused(true));
+    root.addEventListener("focusout", (event) => {
+      const next = event.relatedTarget;
+      if (!(next instanceof Node) || !root.contains(next)) {
+        if (!root.matches(":hover")) setPaused(false);
+      }
+    });
+
+    select(0);
+  }
+</script>
+
+<style>
+  .collab {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .collab__tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .collab__tab {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 0.85rem;
+    row-gap: 0.1rem;
+    overflow: hidden;
+    padding: 1rem 1.15rem 1.15rem;
+    border-radius: var(--radius-lg);
+    background: var(--surface-muted);
+    box-shadow: inset 0 0 0 1px var(--line);
+    text-align: left;
+    transition:
+      background-color 0.3s ease,
+      box-shadow 0.3s ease,
+      transform 0.3s ease;
+  }
+
+  .collab__tab:hover {
+    background: color-mix(in oklab, var(--surface-muted) 60%, var(--surface-raised));
+  }
+
+  .collab__tab[aria-selected="true"] {
+    background: var(--surface-raised);
+    box-shadow:
+      inset 0 0 0 1px color-mix(in oklab, var(--accent) 36%, transparent),
+      var(--shadow-card);
+  }
+
+  .collab__tab-index {
+    grid-row: span 2;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--faint);
+    transition: color 0.3s ease;
+  }
+
+  .collab__tab[aria-selected="true"] .collab__tab-index {
+    color: var(--accent);
+  }
+
+  .collab__tab-label {
+    font-family: var(--font-serif);
+    font-size: clamp(1.02rem, 1.5vw, 1.22rem);
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+
+  .collab__tab-en {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .collab__tab-progress {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--sun), var(--accent));
+    transform: scaleX(0);
+    transform-origin: left center;
+    opacity: 0;
+  }
+
+  .collab__tab[aria-selected="true"] .collab__tab-progress {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .collab:not([data-paused]) .collab__tab[aria-selected="true"] .collab__tab-progress {
+      animation: collab-progress 7s linear forwards;
+    }
+  }
+
+  .collab[data-paused] .collab__tab[aria-selected="true"] .collab__tab-progress {
+    transform: scaleX(1);
+  }
+
+  @keyframes collab-progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  .collab__panels {
+    position: relative;
+  }
+
+  .collab__panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    padding: clamp(1.4rem, 3vw, 2.5rem);
+    border-radius: var(--radius-xl);
+    background: var(--surface-raised);
+    box-shadow:
+      inset 0 0 0 1px var(--line),
+      var(--shadow-card);
+  }
+
+  .collab__panel[hidden] {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .collab__panel.is-active {
+      animation: collab-in 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+  }
+
+  @keyframes collab-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .collab__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.1rem;
+  }
+
+  .collab__tagline {
+    font-family: var(--font-serif);
+    font-size: clamp(1.4rem, 2.3vw, 1.95rem);
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .collab__body {
+    max-width: 34em;
+    font-size: 0.97rem;
+    line-height: 1.85;
+    color: var(--muted);
+  }
+
+  .collab__bullets {
+    display: flex;
+    flex-direction: column;
+    gap: 0.72rem;
+    width: 100%;
+    margin-top: 0.25rem;
+  }
+
+  .collab__bullets li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: var(--ink-2);
+  }
+
+  .collab__check {
+    display: inline-flex;
+    width: 1.25rem;
+    height: 1.25rem;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0.15rem;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  /* Visuals -------------------------------------------------------------- */
+
+  .cv {
+    position: relative;
+    display: flex;
+    min-height: 356px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.15rem;
+    overflow: hidden;
+    padding: 3.35rem 1.25rem 1.4rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .cv__label {
+    position: absolute;
+    top: 1.15rem;
+    left: 1.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+  }
+
+  .cv__chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45rem;
+  }
+
+  .cv-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.34rem 0.7rem;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--surface-raised) 82%, transparent);
+    box-shadow: inset 0 0 0 1px var(--line);
+    font-size: 0.74rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+
+  .cv-chip--sun {
+    background: var(--sun-soft);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--sun) 28%, transparent);
+    color: color-mix(in oklab, var(--sun) 76%, var(--ink));
+  }
+
+  .cv-chip--strong {
+    background: var(--btn-bg);
+    box-shadow: none;
+    color: var(--btn-fg);
+  }
+
+  .cv__ring {
+    position: relative;
+    width: min(232px, 62vw);
+    aspect-ratio: 1;
+  }
+
+  .cv__orbit {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1px dashed color-mix(in oklab, var(--accent) 42%, transparent);
+  }
+
+  .cv__orbit::before {
+    content: "";
+    position: absolute;
+    inset: 15%;
+    border-radius: 50%;
+    border: 1px solid color-mix(in oklab, var(--accent) 16%, transparent);
+  }
+
+  .cv__seat {
+    position: absolute;
+    display: inline-flex;
+    width: 2.2rem;
+    height: 2.2rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--surface-raised);
+    box-shadow:
+      inset 0 0 0 1px var(--line),
+      0 8px 18px -12px rgb(24 32 80 / 0.5);
+    color: var(--accent);
+    transform: translate(-50%, -50%);
+  }
+
+  .cv__seat:nth-of-type(odd) {
+    color: color-mix(in oklab, var(--sun) 80%, var(--ink));
+  }
+
+  .cv__seat--1 {
+    top: 0;
+    left: 50%;
+  }
+
+  .cv__seat--2 {
+    top: 25%;
+    left: 93.3%;
+  }
+
+  .cv__seat--3 {
+    top: 75%;
+    left: 93.3%;
+  }
+
+  .cv__seat--4 {
+    top: 100%;
+    left: 50%;
+  }
+
+  .cv__seat--5 {
+    top: 75%;
+    left: 6.7%;
+  }
+
+  .cv__seat--6 {
+    top: 25%;
+    left: 6.7%;
+  }
+
+  .cv__hub {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    width: 44%;
+    aspect-ratio: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.1rem;
+    border-radius: 50%;
+    background: var(--btn-bg);
+    color: var(--btn-fg);
+    box-shadow: 0 18px 30px -16px rgb(12 18 50 / 0.6);
+    transform: translate(-50%, -50%);
+  }
+
+  .cv__hub strong {
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .cv__hub small {
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.12em;
+    opacity: 0.66;
+  }
+
+  /* Deal room */
+
+  .cv--dealroom {
+    justify-content: center;
+  }
+
+  .cv__deal {
+    position: relative;
+    display: grid;
+    width: 100%;
+    max-width: 440px;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .cv__deal::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 12%;
+    left: 12%;
+    border-top: 1px dashed color-mix(in oklab, var(--accent) 45%, transparent);
+  }
+
+  .cv-card {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 0.18rem;
+    padding: 0.85rem 0.8rem;
+    border-radius: 16px;
+    background: color-mix(in oklab, var(--surface-raised) 94%, transparent);
+    box-shadow:
+      inset 0 0 0 1px var(--line),
+      0 14px 28px -20px rgb(24 32 80 / 0.45);
+    text-align: left;
+  }
+
+  .cv-card__tag {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+  }
+
+  .cv-card__tag--sun {
+    color: color-mix(in oklab, var(--sun) 78%, var(--ink));
+  }
+
+  .cv-card strong {
+    font-family: var(--font-serif);
+    font-size: 0.98rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+
+  .cv-card small {
+    font-size: 0.7rem;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  .cv__deal-hub {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    width: clamp(88px, 9vw, 106px);
+    aspect-ratio: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.12rem;
+    border-radius: 50%;
+    background: var(--btn-bg);
+    color: var(--btn-fg);
+    text-align: center;
+    box-shadow: 0 18px 30px -16px rgb(12 18 50 / 0.6);
+  }
+
+  .cv__deal-hub strong {
+    font-family: var(--font-serif);
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .cv__deal-hub small {
+    font-family: var(--font-mono);
+    font-size: 0.54rem;
+    letter-spacing: 0.08em;
+    opacity: 0.66;
+  }
+
+  /* Flow board */
+
+  .cv--flowboard {
+    justify-content: center;
+  }
+
+  .cv__flow {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+  }
+
+  .cv__flow-source {
+    flex: 0 1 128px;
+  }
+
+  .cv__flow-arrow {
+    display: inline-flex;
+    flex: none;
+    color: var(--accent);
+    opacity: 0.7;
+  }
+
+  .cv__flow-hub {
+    display: flex;
+    width: 5.1rem;
+    height: 5.1rem;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    border-radius: 50%;
+    background: var(--btn-bg);
+    color: var(--btn-fg);
+    box-shadow: 0 18px 30px -16px rgb(12 18 50 / 0.6);
+  }
+
+  .cv__flow-hub strong {
+    font-family: var(--font-serif);
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .cv__flow-targets {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+  }
+
+  .cv__flow-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+
+  .cv__flow-foot span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    white-space: nowrap;
+  }
+
+  .cv__flow-foot i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #2e9d6b;
+    box-shadow: 0 0 0 3px rgb(46 157 107 / 0.16);
+  }
+
+  @media (max-width: 960px) {
+    .collab__panel {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cv {
+      min-height: 330px;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .collab__tabs {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .collab__tab {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      padding: 0.8rem 1rem 0.9rem;
+    }
+
+    .collab__tab-index {
+      grid-row: auto;
+    }
+
+    .collab__tab-en {
+      text-align: right;
+    }
+
+    .collab__panel {
+      padding: 1.25rem 1.1rem 1.2rem;
+    }
+
+    .cv {
+      min-height: 0;
+      padding: 3rem 1rem 1.2rem;
+    }
+
+    .cv__flow {
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .cv__flow-arrow {
+      display: none;
+    }
+
+    .cv__flow-targets {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 100%;
+      align-items: center;
+    }
+  }
+</style>

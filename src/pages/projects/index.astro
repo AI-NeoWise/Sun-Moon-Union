@@ -1,0 +1,429 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Icon from "../../components/Icon.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import { categories, projects, projectStats } from "../../data/projects";
+import { site } from "../../data/site";
+
+const description =
+  "日月联盟开源项目：Lumen UI 组件库、Relay 模型网关、Tide 文档站、Atlas 发布面板、Prism 遥测清洗层与 Orbit 工作流引擎。可自托管、可替换、可带走。";
+
+const counts = Object.fromEntries(
+  categories.map((category) => [
+    category,
+    category === "全部"
+      ? projects.length
+      : projects.filter((project) => project.category === category).length,
+  ]),
+) as Record<string, number>;
+
+const ways = [
+  {
+    icon: "git-pull-request",
+    title: "认领 Issue",
+    body: "从 good first issue 开始，提交你的第一个 PR，我们会认真 review。",
+  },
+  {
+    icon: "book-open",
+    title: "补文档与示例",
+    body: "把踩过的坑写成指南，让下一个人少走弯路。",
+  },
+  {
+    icon: "message-circle",
+    title: "试用与反馈",
+    body: "在真实项目里用起来，报告问题、提出场景与建议。",
+  },
+  {
+    icon: "sparkles",
+    title: "设计、翻译与布道",
+    body: "设计稿、中文文案、英文翻译与分享，都同样计入贡献。",
+  },
+];
+---
+
+<BaseLayout title="开源项目" description={description}>
+  <section class="page-hero projects-hero">
+    <div class="container">
+      <div class="page-hero__copy" data-reveal>
+        <p class="eyebrow reveal"><span class="eyebrow__dot"></span>开源项目 / OPEN SOURCE</p>
+        <h1 class="page-hero__title reveal" style="--reveal-delay: 70ms">
+          <span>代码开源，</span>
+          <span class="is-muted">能力共享。</span>
+        </h1>
+        <p class="page-hero__lead reveal" style="--reveal-delay: 140ms">
+          联盟成员把协作中沉淀的通用能力做成开源项目：可自托管、可替换、可带走。每一个都能独立使用，也能组合成你的产品底座。
+        </p>
+        <ul class="projects-hero__stats reveal" style="--reveal-delay: 200ms">
+          <li><strong>{projectStats.total}</strong><span>个开源项目</span></li>
+          <li><strong>{projectStats.languages}</strong><span>种主要语言</span></li>
+          <li><strong>{projectStats.licenses}</strong><span>种宽松许可证</span></li>
+          <li><strong>{projectStats.active}</strong><span>个活跃维护中</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="projects-index" aria-label="项目列表">
+    <div class="container">
+      <div class="projects-toolbar" data-reveal>
+        <div class="projects-filters reveal" role="group" aria-label="按分类筛选项目" data-projects-filters>
+          {
+            categories.map((category, index) => (
+              <button
+                class:list={["filter-btn", index === 0 && "is-active"]}
+                type="button"
+                data-filter={category}
+                aria-pressed={index === 0 ? "true" : "false"}
+              >
+                {category}
+                <span class="filter-btn__count">{counts[category]}</span>
+              </button>
+            ))
+          }
+        </div>
+        <p class="projects-toolbar__count reveal" aria-live="polite" data-projects-count>
+          共 {projects.length} 个项目
+        </p>
+      </div>
+
+      <div class="projects-grid" data-projects-grid>
+        {
+          projects.map((project, index) => (
+            <div
+              class="projects-grid__item"
+              data-category={project.category}
+              style={`--reveal-delay: ${(index % 3) * 70}ms`}
+            >
+              <ProjectCard project={project} />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="contribute" id="contribute" aria-labelledby="contribute-title">
+    <div class="container">
+      <div class="contribute__panel tray tray--bloom" data-reveal>
+        <span class="dot-field" aria-hidden="true"></span>
+        <div class="contribute__copy">
+          <p class="eyebrow reveal"><span class="eyebrow__dot"></span>开源共建 / CONTRIBUTE</p>
+          <h2 class="contribute__title reveal" id="contribute-title" style="--reveal-delay: 70ms">
+            <span>不写代码，</span>
+            <span class="is-muted">也能参与共建。</span>
+          </h2>
+          <p class="contribute__body reveal" style="--reveal-delay: 130ms">
+            开源不只是提交代码。真实场景里的试用反馈、一篇清楚的文档、一个可复现的 issue，和一行修复同样重要。
+          </p>
+          <div class="contribute__actions reveal" style="--reveal-delay: 190ms">
+            <a class="btn btn--primary" href={site.github} target="_blank" rel="noopener noreferrer">
+              <Icon name="github" size={17} />
+              在 GitHub 上查看
+            </a>
+            <a class="text-link" href="/join/#apply">
+              加入共建者社群
+              <Icon name="arrow-right" class="text-link__icon" />
+            </a>
+          </div>
+        </div>
+
+        <ul class="contribute__ways">
+          {
+            ways.map((way, index) => (
+              <li class="reveal" style={`--reveal-delay: ${120 + index * 70}ms`}>
+                <span class:list={["contribute__icon", index % 2 === 1 && "contribute__icon--sun"]}>
+                  <Icon name={way.icon} size={18} />
+                </span>
+                <div>
+                  <h3>{way.title}</h3>
+                  <p>{way.body}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const filterBar = document.querySelector<HTMLElement>("[data-projects-filters]");
+  const grid = document.querySelector<HTMLElement>("[data-projects-grid]");
+  const countEl = document.querySelector<HTMLElement>("[data-projects-count]");
+
+  if (filterBar && grid) {
+    const buttons = Array.from(filterBar.querySelectorAll<HTMLButtonElement>("[data-filter]"));
+    const tiles = Array.from(grid.querySelectorAll<HTMLElement>("[data-category]"));
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const filter = button.dataset.filter ?? "全部";
+        buttons.forEach((other) => {
+          const active = other === button;
+          other.classList.toggle("is-active", active);
+          other.setAttribute("aria-pressed", String(active));
+        });
+
+        let visible = 0;
+        tiles.forEach((tile) => {
+          const show = filter === "全部" || tile.dataset.category === filter;
+          tile.hidden = !show;
+          if (show) visible += 1;
+        });
+
+        if (countEl) {
+          countEl.textContent =
+            filter === "全部" ? `共 ${visible} 个项目` : `${filter} · ${visible} 个项目`;
+        }
+      });
+    });
+  }
+</script>
+
+<style>
+  .projects-hero__stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+    margin-top: 0.4rem;
+  }
+
+  .projects-hero__stats li {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    white-space: nowrap;
+  }
+
+  .projects-hero__stats strong {
+    font-family: var(--font-serif);
+    font-size: 1.65rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  .projects-hero__stats span {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  /* Index ---------------------------------------------------------------- */
+
+  .projects-index {
+    padding-bottom: clamp(1rem, 2vw, 2rem);
+  }
+
+  .projects-toolbar {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .projects-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.5rem;
+    padding: 0 1rem;
+    border-radius: 999px;
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--line-strong);
+    font-size: 0.86rem;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--muted);
+    white-space: nowrap;
+    transition:
+      background-color 0.22s ease,
+      color 0.22s ease,
+      box-shadow 0.22s ease;
+  }
+
+  .filter-btn:hover {
+    color: var(--ink);
+    background: var(--surface-raised);
+  }
+
+  .filter-btn__count {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    opacity: 0.62;
+  }
+
+  .filter-btn.is-active {
+    background: var(--btn-bg);
+    color: var(--btn-fg);
+    box-shadow: none;
+  }
+
+  .filter-btn.is-active .filter-btn__count {
+    opacity: 0.72;
+  }
+
+  .projects-toolbar__count {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    margin-top: 1.75rem;
+  }
+
+  .projects-grid__item {
+    min-width: 0;
+  }
+
+  .projects-grid__item[hidden] {
+    display: none;
+  }
+
+  /* Contribute ----------------------------------------------------------- */
+
+  .contribute {
+    padding-top: clamp(4rem, 8vw, 7rem);
+  }
+
+  .contribute__panel {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    overflow: hidden;
+    padding: clamp(1.5rem, 4vw, 3.5rem);
+    border-radius: var(--radius-xl);
+  }
+
+  .contribute__copy {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.1rem;
+  }
+
+  .contribute__title {
+    font-size: clamp(2rem, 4.2vw, 3.2rem);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+
+  .contribute__title > span {
+    display: block;
+  }
+
+  .contribute__title .is-muted {
+    color: var(--muted);
+  }
+
+  .contribute__body {
+    max-width: 32em;
+    font-size: 0.98rem;
+    line-height: 1.85;
+    color: var(--ink-2);
+  }
+
+  .contribute__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem 1.5rem;
+    margin-top: 0.35rem;
+  }
+
+  .contribute__ways {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .contribute__ways li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 0.95rem 1.05rem;
+    border-radius: 16px;
+    background: color-mix(in oklab, var(--surface-raised) 86%, transparent);
+    box-shadow:
+      inset 0 0 0 1px var(--line),
+      0 14px 28px -22px rgb(24 32 80 / 0.4);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .contribute__icon {
+    display: inline-flex;
+    width: 2.3rem;
+    height: 2.3rem;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: var(--moon-soft);
+    color: var(--accent);
+  }
+
+  .contribute__icon--sun {
+    background: var(--sun-soft);
+    color: color-mix(in oklab, var(--sun) 82%, var(--ink));
+  }
+
+  .contribute__ways h3 {
+    font-size: 1.05rem;
+    line-height: 1.35;
+  }
+
+  .contribute__ways p {
+    margin-top: 0.2rem;
+    font-size: 0.85rem;
+    line-height: 1.68;
+    color: var(--muted);
+  }
+
+  @media (min-width: 640px) {
+    .projects-toolbar {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  @media (min-width: 720px) {
+    .projects-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .contribute__panel {
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      align-items: center;
+      gap: clamp(2rem, 5vw, 4.5rem);
+    }
+  }
+
+  @media (min-width: 1160px) {
+    .projects-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

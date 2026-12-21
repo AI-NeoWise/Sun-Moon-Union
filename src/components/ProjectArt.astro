@@ -1,0 +1,453 @@
+---
+interface Props {
+  slug: string;
+  class?: string;
+}
+
+const { slug, class: className } = Astro.props;
+
+const meta: Record<
+  string,
+  { index: string; label: string; labelFill: string; slugFill?: string }
+> = {
+  "lumen-ui": { index: "01", label: "DEV TOOLS", labelFill: "#2a3790" },
+  relay: { index: "02", label: "AI INFRA", labelFill: "#cfd4ff" },
+  tide: { index: "03", label: "APP FOUNDATION", labelFill: "#0f5f70", slugFill: "#ffffff" },
+  atlas: { index: "04", label: "DEV TOOLS", labelFill: "#6b3a22" },
+  prism: { index: "05", label: "AI INFRA", labelFill: "#cfd4ff" },
+  orbit: { index: "06", label: "APP FOUNDATION", labelFill: "#2a3790" },
+};
+
+const info = meta[slug] ?? { index: "00", label: "OPEN SOURCE", labelFill: "#2a3790" };
+---
+
+<svg
+  class:list={["project-art", className]}
+  viewBox="0 0 640 400"
+  preserveAspectRatio="xMidYMid slice"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+  focusable="false"
+>
+  {
+    slug === "lumen-ui" && (
+      <>
+        <defs>
+          <linearGradient id="lumen-bg" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#f4f2ff" />
+            <stop offset="1" stop-color="#d8dffc" />
+          </linearGradient>
+          <radialGradient id="lumen-sun" cx="0.5" cy="0.5" r="0.5">
+            <stop stop-color="#ffd387" />
+            <stop offset="1" stop-color="#f1a13a" stop-opacity="0.15" />
+          </radialGradient>
+          <pattern id="dots-lumen" width="18" height="18" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1.1" fill="#2e3f9c" opacity="0.28" />
+          </pattern>
+          <filter id="lumen-shadow" x="-30%" y="-30%" width="160%" height="180%">
+            <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#26327a" flood-opacity="0.18" />
+          </filter>
+        </defs>
+        <rect width="640" height="400" fill="url(#lumen-bg)" />
+        <rect width="640" height="400" fill="url(#dots-lumen)" opacity="0.65" />
+        <circle cx="500" cy="66" r="160" fill="url(#lumen-sun)" />
+        <circle cx="500" cy="66" r="54" fill="#f8b54f" opacity="0.9" />
+        <g filter="url(#lumen-shadow)">
+          <g transform="rotate(-3 320 210)">
+            <rect x="168" y="86" width="286" height="74" rx="18" fill="#ffffff" />
+            <circle cx="200" cy="123" r="15" fill="#eef0ff" />
+            <circle cx="200" cy="123" r="6" fill="#4a5bd4" />
+            <rect x="228" y="110" width="96" height="9" rx="4.5" fill="#1b2347" opacity="0.85" />
+            <rect x="228" y="128" width="64" height="7" rx="3.5" fill="#9aa1bd" />
+            <rect x="382" y="111" width="46" height="24" rx="12" fill="#4a5bd4" />
+            <circle cx="416" cy="123" r="8" fill="#ffffff" />
+
+            <rect x="118" y="176" width="312" height="116" rx="22" fill="#ffffff" />
+            <rect x="140" y="196" width="52" height="7" rx="3.5" fill="#9aa1bd" />
+            <rect x="140" y="213" width="204" height="34" rx="10" fill="#f3f4fb" stroke="#4a5bd4" stroke-width="1.5" />
+            <rect x="154" y="226" width="84" height="7" rx="3.5" fill="#303649" opacity="0.6" />
+            <rect x="354" y="213" width="56" height="34" rx="10" fill="#1b2347" />
+            <path d="M373 230h18m-7-6 7 6-7 6" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="148" cy="270" r="7" fill="#f3a83a" />
+            <circle cx="170" cy="270" r="7" fill="#4a5bd4" />
+            <circle cx="192" cy="270" r="7" fill="#1f8a9e" />
+            <circle cx="214" cy="270" r="7" fill="#1b2347" />
+            <rect x="238" y="265" width="80" height="10" rx="5" fill="#eef0f8" />
+
+            <rect x="452" y="94" width="116" height="64" rx="16" fill="#1b2347" />
+            <text x="510" y="122" text-anchor="middle" font-family="'Noto Serif SC', 'SimSun', serif" font-size="18" font-weight="700" fill="#ffffff">中文排版</text>
+            <text x="510" y="143" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="9" letter-spacing="1.5" fill="#f6b24a">Aa · 1.75</text>
+
+            <rect x="286" y="272" width="204" height="76" rx="18" fill="#ffffff" opacity="0.97" />
+            <rect x="304" y="288" width="60" height="8" rx="4" fill="#1b2347" opacity="0.8" />
+            <rect x="304" y="304" width="42" height="24" rx="8" fill="#fbf0da" />
+            <rect x="354" y="304" width="42" height="24" rx="8" fill="#e7eafc" />
+            <rect x="404" y="304" width="42" height="24" rx="8" fill="#dff4f5" />
+          </g>
+        </g>
+      </>
+    )
+  }
+
+  {
+    slug === "relay" && (
+      <>
+        <defs>
+          <linearGradient id="relay-bg" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#0b0f21" />
+            <stop offset="1" stop-color="#18204a" />
+          </linearGradient>
+          <radialGradient id="relay-glow" cx="0.5" cy="0.5" r="0.5">
+            <stop stop-color="#5b6ae0" stop-opacity="0.55" />
+            <stop offset="1" stop-color="#5b6ae0" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="relay-core" x1="270" y1="150" x2="370" y2="250" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#7181f2" />
+            <stop offset="1" stop-color="#3343b4" />
+          </linearGradient>
+          <pattern id="dots-relay" width="18" height="18" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1.1" fill="#aab4ff" opacity="0.28" />
+          </pattern>
+          <filter id="relay-shadow" x="-50%" y="-50%" width="200%" height="200%">
+            <feDropShadow dx="0" dy="0" stdDeviation="16" flood-color="#6f7ff0" flood-opacity="0.55" />
+          </filter>
+        </defs>
+        <rect width="640" height="400" fill="url(#relay-bg)" />
+        <rect width="640" height="400" fill="url(#dots-relay)" opacity="0.5" />
+        <circle cx="320" cy="200" r="200" fill="url(#relay-glow)" />
+
+        <g fill="none" stroke="#f6b24a" stroke-width="1.8" stroke-dasharray="5 8" stroke-linecap="round" opacity="0.85">
+          <path class="art-dash" d="M382 182 C 430 150, 450 100, 486 90" />
+          <path class="art-dash" d="M386 192 C 430 175, 452 166, 486 162" />
+          <path class="art-dash" d="M386 208 C 430 225, 452 234, 486 238" />
+          <path class="art-dash" d="M382 220 C 430 250, 450 300, 486 314" />
+        </g>
+
+        <g filter="url(#relay-shadow)">
+          <polygon points="320,132 378,166 378,234 320,268 262,234 262,166" fill="url(#relay-core)" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" />
+          <polygon points="320,150 362,174 362,226 320,250 278,226 278,174" stroke="rgba(255,255,255,0.24)" stroke-width="1.2" />
+          <path d="M326 170l-20 32h16l-6 28 22-36h-16l4-24z" fill="#ffffff" />
+        </g>
+
+        <rect x="58" y="164" width="96" height="72" rx="20" fill="#f6b24a" />
+        <path d="M86 188l-11 12 11 12M106 188l11 12-11 12M101 184l-10 32" stroke="#1b2347" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        <text x="106" y="260" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="9" letter-spacing="1.6" fill="#f6b24a">OPENAI API</text>
+
+        <g font-family="'IBM Plex Mono', monospace" font-size="10" fill="#e4e7ff">
+          <rect x="486" y="68" width="108" height="44" rx="12" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.14)" />
+          <circle cx="504" cy="90" r="4" fill="#f6b24a" />
+          <text x="518" y="94">reason</text>
+
+          <rect x="486" y="140" width="108" height="44" rx="12" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.14)" />
+          <circle cx="504" cy="162" r="4" fill="#8f9cff" />
+          <text x="518" y="166">fast</text>
+
+          <rect x="486" y="216" width="108" height="44" rx="12" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.14)" />
+          <circle cx="504" cy="238" r="4" fill="#5fd0c4" />
+          <text x="518" y="242">vision</text>
+
+          <rect x="486" y="292" width="108" height="44" rx="12" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.14)" />
+          <circle cx="504" cy="314" r="4" fill="#f08f8f" />
+          <text x="518" y="318">local</text>
+        </g>
+      </>
+    )
+  }
+
+  {
+    slug === "tide" && (
+      <>
+        <defs>
+          <linearGradient id="tide-bg" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#e9f7f6" />
+            <stop offset="1" stop-color="#c4e8ec" />
+          </linearGradient>
+          <pattern id="dots-tide" width="18" height="18" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1.1" fill="#0f6c7c" opacity="0.25" />
+          </pattern>
+          <filter id="tide-shadow" x="-30%" y="-30%" width="160%" height="170%">
+            <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#0d5563" flood-opacity="0.2" />
+          </filter>
+        </defs>
+        <rect width="640" height="400" fill="url(#tide-bg)" />
+        <rect width="640" height="400" fill="url(#dots-tide)" opacity="0.55" />
+        <circle cx="524" cy="66" r="118" fill="#fbe3b8" opacity="0.7" />
+        <circle cx="524" cy="66" r="46" fill="#f7c66f" opacity="0.9" />
+
+        <g stroke="#1f8a9e" opacity="0.32">
+          <circle cx="86" cy="96" r="22" />
+          <circle cx="86" cy="96" r="42" />
+          <circle cx="86" cy="96" r="62" />
+        </g>
+
+        <path d="M0 292 C 90 262, 150 322, 240 292 S 390 262, 480 292 S 600 322, 640 292 V400 H0Z" fill="#a9dde1" opacity="0.85" />
+        <path d="M0 326 C 100 296, 160 352, 260 326 S 400 296, 500 328 S 600 346, 640 322 V400 H0Z" fill="#62b9c4" opacity="0.85" />
+        <path d="M0 356 C 110 332, 180 380, 290 354 S 430 330, 530 358 S 610 368, 640 348 V400 H0Z" fill="#1f8a9e" opacity="0.92" />
+        <path d="M0 382 C 120 364, 200 400, 320 380 S 470 362, 560 384 S 620 388, 640 378 V400 H0Z" fill="#0f5f70" />
+
+        <g filter="url(#tide-shadow)" transform="rotate(-3 320 180)">
+          <rect x="202" y="72" width="238" height="196" rx="18" fill="#ffffff" />
+          <circle cx="224" cy="92" r="4" fill="#1f8a9e" />
+          <circle cx="238" cy="92" r="4" fill="#8fd0d6" />
+          <rect x="224" y="126" width="86" height="11" rx="5.5" fill="#12313a" />
+          <rect x="224" y="150" width="188" height="7" rx="3.5" fill="#b8cdd2" />
+          <rect x="224" y="165" width="160" height="7" rx="3.5" fill="#b8cdd2" />
+          <rect x="224" y="180" width="174" height="7" rx="3.5" fill="#b8cdd2" />
+          <rect x="224" y="204" width="188" height="42" rx="12" fill="#e7f6f6" stroke="#1f8a9e" stroke-width="1.2" />
+          <text x="238" y="229" font-family="'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#0f5f70">已找到 3 处引用</text>
+          <circle cx="394" cy="225" r="8" fill="#1f8a9e" />
+          <path d="M390 225l3 3 5-6" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+
+        <g filter="url(#tide-shadow)">
+          <rect x="404" y="236" width="174" height="72" rx="20" fill="#0f5f70" />
+          <text x="424" y="264" font-family="'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#ffffff">文档写一次，</text>
+          <text x="424" y="284" font-family="'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#ffffff">人和 AI 都能读。</text>
+          <circle cx="556" cy="276" r="8" fill="#f6b24a" />
+          <path d="M552 276h8m-3-3 3 3-3 3" stroke="#0f5f70" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+      </>
+    )
+  }
+
+  {
+    slug === "atlas" && (
+      <>
+        <defs>
+          <linearGradient id="atlas-bg" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#f7ede3" />
+            <stop offset="1" stop-color="#eed4c0" />
+          </linearGradient>
+          <pattern id="dots-atlas" width="18" height="18" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1.1" fill="#8f3f1b" opacity="0.24" />
+          </pattern>
+          <filter id="atlas-shadow" x="-20%" y="-20%" width="140%" height="150%">
+            <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#7a3a1a" flood-opacity="0.2" />
+          </filter>
+        </defs>
+        <rect width="640" height="400" fill="url(#atlas-bg)" />
+        <rect width="640" height="400" fill="url(#dots-atlas)" opacity="0.55" />
+        <circle cx="78" cy="60" r="128" fill="#f2b37e" opacity="0.35" />
+        <circle cx="566" cy="338" r="86" fill="#f3b24a" opacity="0.35" />
+
+        <g filter="url(#atlas-shadow)">
+          <rect x="112" y="64" width="416" height="264" rx="26" fill="#fffaf5" />
+          <g stroke="#d9b9a3" stroke-width="1" opacity="0.45">
+            <path d="M112 130H528M112 196H528M112 262H528M216 64V328M320 64V328M424 64V328" />
+          </g>
+
+          <g fill="none" stroke="#b85a2c" stroke-width="2" stroke-dasharray="4 7" stroke-linecap="round">
+            <path class="art-dash" d="M188 260 C 230 248, 250 216, 292 202" />
+            <path class="art-dash" d="M344 190 C 382 156, 400 130, 432 114" />
+            <path class="art-dash" d="M336 212 C 372 242, 398 254, 430 258" />
+          </g>
+
+          <rect x="290" y="170" width="60" height="60" rx="18" fill="#1b2347" />
+          <path d="M320 202v-24m-10 10 10-10 10 10" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+
+          <rect x="140" y="228" width="96" height="64" rx="16" fill="#f8e7dc" stroke="#d99b73" stroke-width="1.2" />
+          <text x="188" y="254" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="9" letter-spacing="1.2" fill="#8f3f1b">GIT PUSH</text>
+          <rect x="162" y="266" width="52" height="7" rx="3.5" fill="#b85a2c" opacity="0.4" />
+
+          <rect x="418" y="84" width="90" height="58" rx="16" fill="#f3b24a" />
+          <circle cx="438" cy="104" r="4" fill="#1b2347" />
+          <text x="448" y="108" font-family="'IBM Plex Mono', monospace" font-size="9" letter-spacing="1.2" fill="#1b2347">LIVE</text>
+          <rect x="434" y="120" width="56" height="7" rx="3.5" fill="#1b2347" opacity="0.3" />
+
+          <rect x="424" y="230" width="84" height="60" rx="16" fill="#ffffff" stroke="#e0c3ae" stroke-width="1.2" />
+          <circle cx="444" cy="250" r="4" fill="#b85a2c" />
+          <text x="454" y="254" font-family="'IBM Plex Mono', monospace" font-size="8.5" letter-spacing="1" fill="#6b3a22">PREVIEW</text>
+          <rect x="438" y="266" width="54" height="7" rx="3.5" fill="#e5d3c6" />
+
+          <g>
+            <rect x="144" y="92" width="46" height="46" rx="12" fill="#f8e7dc" stroke="#d99b73" stroke-width="1.2" />
+            <rect x="156" y="104" width="22" height="5" rx="2.5" fill="#b85a2c" />
+            <rect x="156" y="116" width="14" height="5" rx="2.5" fill="#b85a2c" opacity="0.5" />
+            <circle cx="174" cy="124" r="3" fill="#2f7d5b" />
+          </g>
+        </g>
+        <text x="510" y="76" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="9" letter-spacing="1" fill="#8f3f1b">2 min ago</text>
+      </>
+    )
+  }
+
+  {
+    slug === "prism" && (
+      <>
+        <defs>
+          <linearGradient id="prism-bg" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#100d20" />
+            <stop offset="1" stop-color="#1e1840" />
+          </linearGradient>
+          <linearGradient id="prism-in" x1="0" y1="200" x2="280" y2="200" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#f6b24a" stop-opacity="0.1" />
+            <stop offset="1" stop-color="#ffe4b0" />
+          </linearGradient>
+          <linearGradient id="prism-face" x1="280" y1="126" x2="392" y2="274" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#ffffff" stop-opacity="0.3" />
+            <stop offset="1" stop-color="#8f9cff" stop-opacity="0.1" />
+          </linearGradient>
+          <pattern id="dots-prism" width="18" height="18" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1.1" fill="#b8c0ff" opacity="0.25" />
+          </pattern>
+          <filter id="prism-blur" x="-20%" y="-30%" width="140%" height="160%">
+            <feGaussianBlur stdDeviation="8" />
+          </filter>
+        </defs>
+        <rect width="640" height="400" fill="url(#prism-bg)" />
+        <rect width="640" height="400" fill="url(#dots-prism)" opacity="0.5" />
+        <g fill="#ffffff" opacity="0.6">
+          <circle cx="96" cy="64" r="1.4" />
+          <circle cx="176" cy="116" r="1" />
+          <circle cx="538" cy="48" r="1.4" />
+          <circle cx="462" cy="352" r="1.2" />
+          <circle cx="124" cy="332" r="1" />
+          <circle cx="592" cy="360" r="1" />
+        </g>
+
+        <g stroke-linecap="round">
+          <g filter="url(#prism-blur)" opacity="0.65" stroke-width="14">
+            <path d="M388 190 L548 86" stroke="#f6b24a" />
+            <path d="M392 197 L548 164" stroke="#8f9cff" />
+            <path d="M392 203 L548 238" stroke="#5fd0c4" />
+            <path d="M388 210 L548 312" stroke="#f08f8f" />
+          </g>
+          <path d="M0 200 H280" stroke="url(#prism-in)" stroke-width="5" />
+          <path d="M388 190 L548 86" stroke="#f6b24a" stroke-width="3" />
+          <path d="M392 197 L548 164" stroke="#8f9cff" stroke-width="3" />
+          <path d="M392 203 L548 238" stroke="#5fd0c4" stroke-width="3" />
+          <path d="M388 210 L548 312" stroke="#f08f8f" stroke-width="3" />
+        </g>
+
+        <polygon points="280,126 280,274 392,200" fill="url(#prism-face)" stroke="rgba(255,255,255,0.65)" stroke-width="1.6" stroke-linejoin="round" />
+        <path d="M292 200H372" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" stroke-linecap="round" />
+
+        <rect x="38" y="170" width="74" height="60" rx="16" fill="rgba(16,13,32,0.85)" stroke="rgba(246,178,74,0.4)" />
+        <rect x="64" y="190" width="22" height="18" rx="5" stroke="#f6b24a" stroke-width="2" />
+        <path d="M69 190v-5a6 6 0 0 1 12 0v5" stroke="#f6b24a" stroke-width="2" stroke-linecap="round" />
+        <circle cx="75" cy="199" r="2.4" fill="#f6b24a" />
+
+        <g font-family="'IBM Plex Mono', monospace" font-size="9" letter-spacing="1.2" text-anchor="middle">
+          <rect x="548" y="69" width="72" height="34" rx="10" fill="rgba(255,255,255,0.07)" stroke="#f6b24a" stroke-opacity="0.55" />
+          <text x="584" y="90" fill="#f6c477">TRACES</text>
+          <rect x="548" y="147" width="72" height="34" rx="10" fill="rgba(255,255,255,0.07)" stroke="#8f9cff" stroke-opacity="0.55" />
+          <text x="584" y="168" fill="#b9c1ff">MASKED</text>
+          <rect x="548" y="221" width="72" height="34" rx="10" fill="rgba(255,255,255,0.07)" stroke="#5fd0c4" stroke-opacity="0.55" />
+          <text x="584" y="242" fill="#93e3d9">LOGS</text>
+          <rect x="548" y="295" width="72" height="34" rx="10" fill="rgba(255,255,255,0.07)" stroke="#f08f8f" stroke-opacity="0.55" />
+          <text x="584" y="316" fill="#f5b3b3">EVALS</text>
+        </g>
+      </>
+    )
+  }
+
+  {
+    slug === "orbit" && (
+      <>
+        <defs>
+          <linearGradient id="orbit-bg" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#eef1ff" />
+            <stop offset="1" stop-color="#d9e0fd" />
+          </linearGradient>
+          <pattern id="dots-orbit" width="18" height="18" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1.1" fill="#2e3f9c" opacity="0.25" />
+          </pattern>
+          <filter id="orbit-shadow" x="-80%" y="-80%" width="260%" height="260%">
+            <feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#1b2347" flood-opacity="0.24" />
+          </filter>
+        </defs>
+        <rect width="640" height="400" fill="url(#orbit-bg)" />
+        <rect width="640" height="400" fill="url(#dots-orbit)" opacity="0.55" />
+        <circle cx="534" cy="76" r="118" fill="#fbe3b8" opacity="0.75" />
+        <circle cx="534" cy="76" r="44" fill="#f7c66f" opacity="0.85" />
+
+        <g transform="translate(320 200)">
+          <circle r="150" stroke="#4256c9" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="3 9" />
+          <circle r="108" stroke="#4256c9" stroke-opacity="0.28" stroke-width="1.5" />
+          <circle r="66" fill="rgba(255,255,255,0.55)" stroke="#4256c9" stroke-opacity="0.26" />
+          <path d="M-138 -58 A150 150 0 0 1 -8 -150" stroke="#2f7d5b" stroke-width="3" stroke-linecap="round" />
+          <path d="M40 -150 A150 150 0 0 1 148 -24" stroke="#e3952b" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 8" />
+          <circle r="40" fill="#1b2347" filter="url(#orbit-shadow)" />
+          <path d="M0 -18V2l13 8" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="0" cy="2" r="3" fill="#f6b24a" />
+        </g>
+
+        <g filter="url(#orbit-shadow)">
+          <circle cx="320" cy="50" r="21" fill="#2f7d5b" />
+          <path d="M311 50l6 6 11-12" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+
+        <g filter="url(#orbit-shadow)">
+          <circle cx="470" cy="200" r="21" fill="#ffffff" stroke="#e3952b" stroke-width="1.5" />
+          <path d="M470 189v11l8 5" stroke="#e3952b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+
+        <g filter="url(#orbit-shadow)">
+          <circle cx="214" cy="306" r="21" fill="#ffffff" stroke="#4256c9" stroke-width="1.5" />
+          <circle cx="214" cy="301" r="5" fill="#4256c9" />
+          <path d="M204 317c1.5-6 5.5-9 10-9s8.5 3 10 9" stroke="#4256c9" stroke-width="2.2" stroke-linecap="round" />
+        </g>
+
+        <g filter="url(#orbit-shadow)">
+          <circle cx="214" cy="94" r="21" fill="#ffffff" stroke="#b6bdd6" stroke-width="1.5" />
+          <circle cx="207" cy="94" r="2.6" fill="#9aa1bd" />
+          <circle cx="214" cy="94" r="2.6" fill="#9aa1bd" />
+          <circle cx="221" cy="94" r="2.6" fill="#9aa1bd" />
+        </g>
+
+        <g font-family="'IBM Plex Mono', monospace" font-size="8.5" letter-spacing="1" text-anchor="middle">
+          <rect x="350" y="36" width="56" height="24" rx="12" fill="#2f7d5b" />
+          <text x="378" y="51.5" fill="#ffffff">DONE</text>
+          <rect x="500" y="188" width="56" height="24" rx="12" fill="#ffffff" stroke="#e3952b" />
+          <text x="528" y="203.5" fill="#a86410">RETRY</text>
+          <rect x="242" y="316" width="72" height="24" rx="12" fill="#4256c9" />
+          <text x="278" y="331.5" fill="#ffffff">APPROVE</text>
+          <rect x="128" y="82" width="56" height="24" rx="12" fill="#ffffff" stroke="#b6bdd6" />
+          <text x="156" y="97.5" fill="#596075">NEXT</text>
+        </g>
+
+        <rect x="42" y="324" width="126" height="38" rx="12" fill="#1b2347" />
+        <circle cx="60" cy="343" r="3.5" fill="#5fd0a0" />
+        <text x="72" y="347" font-family="'IBM Plex Mono', monospace" font-size="10.5" letter-spacing="1" fill="#f6b24a">0 3 * * *</text>
+
+        <rect x="496" y="330" width="104" height="28" rx="14" fill="#ffffff" stroke="#c3c9e2" />
+        <circle cx="512" cy="344" r="3.5" fill="#2f7d5b" />
+        <text x="522" y="348" font-family="'IBM Plex Mono', monospace" font-size="9" letter-spacing="1" fill="#1b2347">RUN #128</text>
+      </>
+    )
+  }
+
+  <g
+    font-family="'IBM Plex Mono', monospace"
+    font-size="10"
+    font-weight="500"
+    letter-spacing="2"
+    fill={info.labelFill}
+    opacity="0.82"
+  >
+    <text x="26" y="34">SMU / OSS — {info.index}</text>
+    <text x="614" y="34" text-anchor="end">{info.label}</text>
+    <text x="614" y="376" text-anchor="end" fill={info.slugFill ?? info.labelFill} opacity="0.62">{slug.toUpperCase()}</text>
+  </g>
+</svg>
+
+<style>
+  .project-art {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .art-dash {
+      animation: art-dash 2.6s linear infinite;
+    }
+  }
+
+  @keyframes art-dash {
+    to {
+      stroke-dashoffset: -26;
+    }
+  }
+</style>

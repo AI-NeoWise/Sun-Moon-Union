@@ -1,0 +1,517 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import FAQ from "../components/FAQ.astro";
+import CTASection from "../components/CTASection.astro";
+import { principles, charter, faqs } from "../data/content";
+
+const description =
+  "了解日月联盟的双星原则与联盟公约：产品与知识产权归成员独立所有，不持股、不控制；流量共享，自愿连接、可追踪、不截流。";
+---
+
+<BaseLayout title="联盟理念" description={description}>
+  <section class="page-hero about-hero">
+    <div class="about-orbs" aria-hidden="true">
+      <span class="about-orbs__sun"></span>
+      <span class="about-orbs__moon"></span>
+    </div>
+    <div class="container">
+      <div class="page-hero__copy" data-reveal>
+        <p class="eyebrow reveal"><span class="eyebrow__dot"></span>关于联盟 / ABOUT</p>
+        <h1 class="page-hero__title reveal" style="--reveal-delay: 70ms">
+          <span>独立地创造，</span>
+          <span class="is-muted">开放地连接。</span>
+        </h1>
+        <p class="page-hero__lead reveal" style="--reveal-delay: 140ms">
+          日月联盟（Sun-Moon Union）是一个技术交流与商业合作社区。我们把独立开发者、开源项目与小产品团队连接起来，用清晰的边界和自愿的协作，让好产品被更多人看见。
+        </p>
+        <div class="page-hero__actions reveal" style="--reveal-delay: 200ms">
+          <a class="btn btn--primary" href="/join/">
+            申请加入
+            <Icon name="arrow-right" class="btn__icon btn__icon--arrow" />
+          </a>
+          <a class="btn btn--ghost" href="/projects/">看看我们的开源项目</a>
+        </div>
+        <nav class="page-hero__pills reveal" aria-label="本页目录" style="--reveal-delay: 250ms">
+          <a href="#principles"><Icon name="sun" size={14} />双星原则</a>
+          <a href="#charter"><Icon name="book-open" size={14} />联盟公约</a>
+          <a href="#faq"><Icon name="message-circle" size={14} />常见问题</a>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <div class="home-sections about-sections">
+    <!-- Story ------------------------------------------------------------ -->
+    <section class="story" aria-labelledby="story-title">
+      <div class="container story__grid">
+        <div class="story__head" data-reveal>
+          <p class="eyebrow reveal"><span class="eyebrow__dot"></span>为什么是日月 / WHY SUN &amp; MOON</p>
+          <h2 class="story__title reveal" id="story-title" style="--reveal-delay: 70ms">
+            <span>太阳不借光，</span>
+            <span class="is-muted">月亮不占有。</span>
+          </h2>
+        </div>
+
+        <div class="story__prose">
+          <p class="story__lead reveal" data-reveal style="--reveal-delay: 90ms">
+            独立做事的人，最缺的往往不是能力，而是同类。一个人做产品，要同时扮演开发、设计、增长与客服；一个开源项目，写着写着就只剩下作者自己在提 issue。
+          </p>
+          <p class="reveal" data-reveal style="--reveal-delay: 140ms">
+            「日」代表独立创造：每个团队都是自己的太阳，光和热来自内部。你的产品、代码、品牌与客户关系，始终归你自己所有。联盟不持股、不控股、不索取知识产权。
+          </p>
+          <p class="reveal" data-reveal style="--reveal-delay: 190ms">
+            「月」代表共享映照：月亮不发光，却让光被看见。成员把各自的内容位、社群与渠道自愿连接起来，让好内容抵达更需要它的人——共享的是机会，决策仍归各自团队。
+          </p>
+          <blockquote class="story__quote reveal" data-reveal style="--reveal-delay: 240ms">
+            独立，是合作的起点；<br />共享，是增长的路径。
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- Principles ------------------------------------------------------- -->
+    <section class="about-principles" id="principles" aria-labelledby="principles-title">
+      <div class="container">
+        <SectionHeading
+          eyebrow="双星原则 / TWO STARS"
+          title="两条原则，"
+          muted="互为前提。"
+          id="principles-title"
+        />
+
+        <div class="ap-list">
+          {
+            principles.map((principle, index) => (
+              <article
+                class:list={["ap", `ap--${principle.key}`, "reveal"]}
+                data-reveal
+                style={`--reveal-delay: ${index * 80}ms`}
+              >
+                <div class="ap__aside">
+                  <span class="ap__glyph" aria-hidden="true">{principle.glyph}</span>
+                  <div class="ap__heading">
+                    <p class="ap__kicker">{principle.kicker}</p>
+                    <h3 class="ap__title">{principle.title}</h3>
+                  </div>
+                </div>
+                <div class="ap__main">
+                  <p class="ap__body">{principle.body}</p>
+                  <ul class="ap__points">
+                    {principle.points.map((point) => (
+                      <li>
+                        <Icon name="check" size={15} />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <p class="ap__foot">{principle.footnote}</p>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Charter ---------------------------------------------------------- -->
+    <section class="charter" id="charter" aria-labelledby="charter-title">
+      <div class="container">
+        <SectionHeading
+          eyebrow="联盟公约 / CHARTER"
+          title="八条边界，"
+          muted="一份共识。"
+          id="charter-title"
+        >
+          <span slot="action" class="pill pill--sun">公约 v1.0 · 自愿加入</span>
+        </SectionHeading>
+
+        <p class="lead charter__lead reveal" data-reveal>
+          加入联盟不需要让渡任何东西。这份公约只做一件事：把「什么可以做、什么不会发生」写清楚。
+        </p>
+
+        <ol class="charter__grid">
+          {
+            charter.map((item, index) => (
+              <li class="charter__item reveal" data-reveal style={`--reveal-delay: ${(index % 2) * 70}ms`}>
+                <span class="charter__index" aria-hidden="true">{item.index}</span>
+                <div>
+                  <h3 class="charter__title">{item.title}</h3>
+                  <p class="charter__body">{item.body}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <!-- FAQ -------------------------------------------------------------- -->
+    <section class="about-faq" id="faq" aria-labelledby="faq-title">
+      <div class="container container--narrow">
+        <SectionHeading
+          eyebrow="常见问题 / FAQ"
+          title="关于产权、流量"
+          muted="与合作边界。"
+          id="faq-title"
+        />
+        <div class="about-faq__list">
+          <FAQ items={faqs} openFirst={false} name="about-faq" />
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -------------------------------------------------------------- -->
+    <section class="about-cta">
+      <div class="container">
+        <CTASection />
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  /* Hero decor ----------------------------------------------------------- */
+
+  .about-hero {
+    overflow: hidden;
+  }
+
+  .about-orbs {
+    position: absolute;
+    top: 50%;
+    right: -3rem;
+    z-index: -1;
+    width: 420px;
+    height: 300px;
+    pointer-events: none;
+    transform: translateY(-50%);
+    filter: blur(2px);
+    opacity: 0.85;
+  }
+
+  .about-orbs__sun,
+  .about-orbs__moon {
+    position: absolute;
+    top: 50%;
+    width: 210px;
+    height: 210px;
+    border-radius: 50%;
+    transform: translateY(-50%);
+  }
+
+  .about-orbs__sun {
+    left: 0;
+    background: radial-gradient(circle at 34% 30%, #ffd88a, #ec9728 72%);
+    box-shadow: 0 0 90px -10px color-mix(in oklab, var(--sun) 55%, transparent);
+  }
+
+  .about-orbs__moon {
+    right: 0;
+    background: radial-gradient(circle at 34% 30%, #8f9cff, #2f40b0 74%);
+    mix-blend-mode: multiply;
+    opacity: 0.9;
+    box-shadow: 0 0 90px -10px color-mix(in oklab, var(--accent) 50%, transparent);
+  }
+
+  :global(:root[data-theme="dark"]) .about-orbs__moon {
+    mix-blend-mode: screen;
+    opacity: 0.82;
+  }
+
+  @media (max-width: 1080px) {
+    .about-orbs {
+      right: -8rem;
+      opacity: 0.4;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .about-orbs {
+      display: none;
+    }
+  }
+
+  /* Story ---------------------------------------------------------------- */
+
+  .story__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .story__head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.4rem;
+  }
+
+  .story__title {
+    font-size: clamp(2.1rem, 4.4vw, 3.5rem);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+
+  .story__title > span {
+    display: block;
+  }
+
+  .story__title .is-muted {
+    color: var(--muted);
+  }
+
+  .story__prose {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .story__prose p {
+    font-size: 1rem;
+    line-height: 1.95;
+    color: var(--muted);
+  }
+
+  .story__prose .story__lead {
+    font-size: clamp(1.08rem, 1.5vw, 1.22rem);
+    line-height: 1.85;
+    color: var(--ink);
+  }
+
+  .story__quote {
+    margin-top: 0.75rem;
+    padding-left: 1.35rem;
+    border-left: 2px solid var(--sun);
+    font-family: var(--font-serif);
+    font-size: clamp(1.3rem, 2.3vw, 1.72rem);
+    font-weight: 600;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+
+  /* Principles ----------------------------------------------------------- */
+
+  .ap-list {
+    margin-top: clamp(2rem, 4vw, 3.25rem);
+  }
+
+  .ap {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    padding-block: clamp(1.75rem, 3.2vw, 2.75rem);
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .ap:last-child {
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  .ap::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 64px;
+    height: 2px;
+    background: var(--sun);
+  }
+
+  .ap--moon::before {
+    background: var(--accent);
+  }
+
+  .ap__aside {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .ap__glyph {
+    display: grid;
+    width: 4.1rem;
+    height: 4.1rem;
+    flex: none;
+    place-items: center;
+    border-radius: 20px;
+    background: var(--sun-soft);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--sun) 24%, transparent);
+    font-family: var(--font-serif);
+    font-size: 2.3rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--sun);
+  }
+
+  .ap--moon .ap__glyph {
+    background: var(--moon-soft);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 22%, transparent);
+    color: var(--accent);
+  }
+
+  .ap__heading {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    min-width: 0;
+  }
+
+  .ap__kicker {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+  }
+
+  .ap__title {
+    font-size: clamp(1.55rem, 2.6vw, 2.1rem);
+    line-height: 1.25;
+  }
+
+  .ap__main {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .ap__body {
+    max-width: 38em;
+    font-size: 1.02rem;
+    line-height: 1.9;
+    color: var(--ink-2);
+  }
+
+  .ap__points {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.7rem 1.75rem;
+    max-width: 44em;
+  }
+
+  .ap__points li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    font-size: 0.93rem;
+    line-height: 1.65;
+    color: var(--ink-2);
+  }
+
+  .ap__points li :global(svg) {
+    flex: none;
+    margin-top: 0.28rem;
+    color: var(--sun);
+  }
+
+  .ap--moon .ap__points li :global(svg) {
+    color: var(--accent);
+  }
+
+  .ap__foot {
+    max-width: 38em;
+    padding-top: 1rem;
+    border-top: 1px dashed var(--line-strong);
+    font-family: var(--font-serif);
+    font-size: 0.96rem;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  /* Charter -------------------------------------------------------------- */
+
+  .charter__lead {
+    margin-top: 1.25rem;
+  }
+
+  .charter__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1px;
+    overflow: hidden;
+    margin-top: 2rem;
+    border-radius: var(--radius-xl);
+    background: var(--line);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+
+  .charter__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: clamp(1.25rem, 2.4vw, 1.75rem);
+    background: var(--surface-raised);
+    transition: background-color 0.25s ease;
+  }
+
+  .charter__item:hover {
+    background: var(--surface);
+  }
+
+  .charter__index {
+    flex: none;
+    padding-top: 0.28rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+
+  .charter__item:nth-child(4n + 1) .charter__index,
+  .charter__item:nth-child(4n + 4) .charter__index {
+    color: color-mix(in oklab, var(--sun) 78%, var(--ink));
+  }
+
+  .charter__title {
+    font-size: 1.2rem;
+    line-height: 1.35;
+  }
+
+  .charter__body {
+    margin-top: 0.4rem;
+    font-size: 0.9rem;
+    line-height: 1.78;
+    color: var(--muted);
+  }
+
+  /* FAQ ------------------------------------------------------------------ */
+
+  .about-faq__list {
+    margin-top: 2rem;
+  }
+
+  .about-cta {
+    padding-top: 0;
+  }
+
+  /* Responsive ----------------------------------------------------------- */
+
+  @media (min-width: 760px) {
+    .charter__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 900px) {
+    .story__grid {
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: clamp(2.5rem, 6vw, 6rem);
+    }
+
+    .ap {
+      grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+      gap: clamp(1.5rem, 4vw, 4rem);
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .ap__points {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

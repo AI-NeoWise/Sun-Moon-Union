@@ -1,0 +1,470 @@
+---
+import Logo from "./Logo.astro";
+import Icon from "./Icon.astro";
+
+const nodes = [
+  {
+    id: "1",
+    icon: "code",
+    tone: "sun",
+    title: "独立开发者",
+    sub: "经验 · 内容 · 种子用户",
+  },
+  {
+    id: "2",
+    icon: "git-pull-request",
+    tone: "moon",
+    title: "开源项目",
+    sub: "Lumen UI · Relay · Tide",
+  },
+  {
+    id: "3",
+    icon: "layers",
+    tone: "sun",
+    title: "小产品团队",
+    sub: "联合方案 · 渠道共享",
+  },
+  {
+    id: "4",
+    icon: "compass",
+    tone: "moon",
+    title: "垂直服务团队",
+    sub: "线索互荐 · 交付协作",
+  },
+  {
+    id: "5",
+    icon: "share",
+    tone: "moon",
+    title: "内容互推",
+    sub: "可追踪 · 可归因",
+  },
+  {
+    id: "6",
+    icon: "repeat",
+    tone: "sun",
+    title: "活动联办",
+    sub: "圆桌 · 共建日 · Meetup",
+  },
+];
+---
+
+<div class="hero-network tray tray--bloom" data-reveal>
+  <span class="dot-field" aria-hidden="true"></span>
+
+  <div class="hero-network__bar">
+    <span class="hero-network__status">
+      <i aria-hidden="true"></i>
+      联盟网络 · 自愿连接
+    </span>
+    <span class="hero-network__hint">内容位 / 社群 / 活动 / 渠道</span>
+  </div>
+
+  <div class="hero-network__stage">
+    <svg
+      class="hero-network__lines"
+      viewBox="0 0 100 100"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <g fill="none" stroke-linecap="round" vector-effect="non-scaling-stroke">
+        <path d="M50 52 Q 32 36 16 24" class="hn-line" />
+        <path d="M50 52 Q 68 34 84 21" class="hn-line" />
+        <path d="M50 52 Q 30 56 12 62" class="hn-line" />
+        <path d="M50 52 Q 70 54 88 60" class="hn-line" />
+        <path d="M50 52 Q 40 72 27 86" class="hn-line hn-line--sun" />
+        <path d="M50 52 Q 62 72 75 86" class="hn-line hn-line--sun" />
+      </g>
+    </svg>
+
+    <div class="hero-network__hub">
+      <span class="hero-network__hub-ring" aria-hidden="true"></span>
+      <Logo markOnly markSize={68} />
+      <strong class="hero-network__hub-name">日月联盟</strong>
+      <span class="hero-network__hub-sub">Sun-Moon Union</span>
+    </div>
+
+    {
+      nodes.map((node, index) => (
+        <div
+          class:list={["hn-node", "reveal", `hn-node--${node.id}`]}
+          style={`--reveal-delay: ${160 + index * 70}ms`}
+        >
+          <span class:list={["hn-node__icon", `hn-node__icon--${node.tone}`]}>
+            <Icon name={node.icon} size={16} />
+          </span>
+          <span class="hn-node__text">
+            <strong>{node.title}</strong>
+            <span>{node.sub}</span>
+          </span>
+        </div>
+      ))
+    }
+
+    <ul class="hero-network__mobile">
+      {
+        nodes.slice(0, 4).map((node) => (
+          <li>
+            <span class:list={["hn-node__icon", `hn-node__icon--${node.tone}`]}>
+              <Icon name={node.icon} size={15} />
+            </span>
+            <span class="hn-node__text">
+              <strong>{node.title}</strong>
+              <span>{node.sub}</span>
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <div class="hero-network__legend">
+    <span class="hero-network__legend-item">
+      <i class="hero-network__legend-dot hero-network__legend-dot--sun" aria-hidden="true"></i>
+      技术交流
+    </span>
+    <span class="hero-network__legend-item">
+      <i class="hero-network__legend-dot hero-network__legend-dot--moon" aria-hidden="true"></i>
+      商业合作
+    </span>
+    <span class="hero-network__legend-item">
+      <i class="hero-network__legend-dot hero-network__legend-dot--mix" aria-hidden="true"></i>
+      流量共享
+    </span>
+    <span class="hero-network__note">自愿连接 · 可追踪 · 不截流</span>
+  </div>
+</div>
+
+<style>
+  .hero-network {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: clamp(1rem, 2vw, 1.5rem);
+    overflow: hidden;
+  }
+
+  .hero-network__bar {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-inline: 0.35rem;
+  }
+
+  .hero-network__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+
+  .hero-network__status i {
+    position: relative;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #2e9d6b;
+    box-shadow: 0 0 0 4px rgb(46 157 107 / 0.16);
+  }
+
+  .hero-network__hint {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .hero-network__stage {
+    position: relative;
+    min-height: clamp(320px, 34vw, 430px);
+    flex: 1;
+    border-radius: calc(var(--radius-xl) - 10px);
+    background: color-mix(in oklab, var(--surface-raised) 42%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 7%, transparent);
+  }
+
+  .hero-network__lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .hn-line {
+    stroke: var(--accent);
+    stroke-width: 1.4;
+    stroke-dasharray: 5 8;
+    opacity: 0.34;
+  }
+
+  .hn-line--sun {
+    stroke: var(--sun);
+    opacity: 0.5;
+  }
+
+  .hero-network__hub {
+    position: absolute;
+    top: 52%;
+    left: 50%;
+    z-index: 3;
+    display: flex;
+    width: clamp(144px, 16vw, 176px);
+    aspect-ratio: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 32% 24%, rgb(255 255 255 / 0.85), transparent 58%),
+      color-mix(in oklab, var(--surface-raised) 90%, transparent);
+    box-shadow:
+      inset 0 0 0 1px var(--glass-border),
+      0 28px 50px -24px rgb(24 32 80 / 0.45);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transform: translate(-50%, -50%);
+  }
+
+  :global(:root[data-theme="dark"]) .hero-network__hub {
+    background:
+      radial-gradient(circle at 32% 24%, rgb(255 255 255 / 0.16), transparent 58%),
+      color-mix(in oklab, var(--surface-raised) 88%, transparent);
+  }
+
+  .hero-network__hub-ring {
+    position: absolute;
+    inset: -20px;
+    border-radius: 50%;
+    border: 1px dashed color-mix(in oklab, var(--accent) 42%, transparent);
+    pointer-events: none;
+  }
+
+  .hero-network__hub-ring::before {
+    content: "";
+    position: absolute;
+    inset: -22px;
+    border-radius: 50%;
+    border: 1px solid color-mix(in oklab, var(--accent) 16%, transparent);
+  }
+
+  .hero-network__hub-name {
+    margin-top: 0.35rem;
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  .hero-network__hub-sub {
+    font-family: var(--font-mono);
+    font-size: 0.52rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .hn-node {
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 0.8rem 0.5rem 0.55rem;
+    border-radius: 14px;
+    background: color-mix(in oklab, var(--surface-raised) 88%, transparent);
+    box-shadow:
+      inset 0 0 0 1px var(--line),
+      0 14px 30px -20px rgb(24 32 80 / 0.45);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    white-space: nowrap;
+  }
+
+  .hn-node--1 {
+    top: 8%;
+    left: 2.5%;
+  }
+
+  .hn-node--2 {
+    top: 5%;
+    right: 2%;
+  }
+
+  .hn-node--3 {
+    top: 47%;
+    left: 0.5%;
+  }
+
+  .hn-node--4 {
+    top: 45%;
+    right: 0.5%;
+  }
+
+  .hn-node--5 {
+    bottom: 5%;
+    left: 12%;
+  }
+
+  .hn-node--6 {
+    right: 10%;
+    bottom: 5%;
+  }
+
+  .hn-node__icon {
+    display: inline-flex;
+    width: 2rem;
+    height: 2rem;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+  }
+
+  .hn-node__icon--sun {
+    background: var(--sun-soft);
+    color: color-mix(in oklab, var(--sun) 80%, var(--ink));
+  }
+
+  .hn-node__icon--moon {
+    background: var(--moon-soft);
+    color: var(--accent);
+  }
+
+  .hn-node__text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.08rem;
+    line-height: 1.35;
+  }
+
+  .hn-node__text strong {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .hn-node__text span {
+    font-size: 0.68rem;
+    color: var(--muted);
+  }
+
+  .hero-network__mobile {
+    display: none;
+  }
+
+  .hero-network__legend {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.35rem;
+    padding: 0.35rem 0.4rem 0.15rem;
+    font-size: 0.76rem;
+    color: var(--ink-2);
+  }
+
+  .hero-network__legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    white-space: nowrap;
+  }
+
+  .hero-network__legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  .hero-network__legend-dot--sun {
+    background: var(--sun);
+  }
+
+  .hero-network__legend-dot--moon {
+    background: var(--accent);
+  }
+
+  .hero-network__legend-dot--mix {
+    background: linear-gradient(135deg, var(--sun) 50%, var(--accent) 50%);
+  }
+
+  .hero-network__note {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 860px) {
+    .hero-network__lines,
+    .hn-node {
+      display: none;
+    }
+
+    .hero-network__stage {
+      display: flex;
+      min-height: 0;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 2rem 1rem 1.25rem;
+    }
+
+    .hero-network__hub {
+      position: relative;
+      top: auto;
+      left: auto;
+      width: 150px;
+      transform: none;
+    }
+
+    .hero-network__mobile {
+      display: grid;
+      width: 100%;
+      max-width: 520px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.6rem;
+    }
+
+    .hero-network__mobile li {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.55rem 0.65rem;
+      border-radius: 14px;
+      background: color-mix(in oklab, var(--surface-raised) 82%, transparent);
+      box-shadow: inset 0 0 0 1px var(--line);
+    }
+
+    .hero-network__note {
+      margin-left: 0;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .hero-network__hint {
+      display: none;
+    }
+
+    .hero-network__mobile {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

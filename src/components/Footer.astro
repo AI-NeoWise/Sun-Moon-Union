@@ -1,0 +1,252 @@
+---
+import Logo from "./Logo.astro";
+import Icon from "./Icon.astro";
+import { footerColumns, site } from "../data/site";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <Logo href="/" markSize={38} />
+        <p>
+          一个主张「产品与知识产权独立、流量共享」的技术交流与商业合作社区。各自发光，彼此照亮。
+        </p>
+        <a class="site-footer__mail" href={`mailto:${site.email}`}>
+          <Icon name="mail" size={16} />
+          {site.email}
+        </a>
+      </div>
+
+      <nav class="site-footer__nav" aria-label="页脚导航">
+        {
+          footerColumns.map((column) => (
+            <div class="site-footer__col">
+              <p class="site-footer__col-title">{column.title}</p>
+              <ul>
+                {column.links.map((link) => (
+                  <li>
+                    <a
+                      href={link.href}
+                      target={link.href.startsWith("http") ? "_blank" : undefined}
+                      rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </nav>
+    </div>
+
+    <div class="site-footer__bottom">
+      <p>© {year} 日月联盟 Sun-Moon Union</p>
+      <p class="site-footer__motto">独立 · 共享 · 开源 · 长期</p>
+      <div class="site-footer__socials">
+        <a
+          class="site-footer__icon"
+          href={site.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub 组织"
+          title="GitHub"
+        >
+          <Icon name="github" size={17} />
+        </a>
+        <a
+          class="site-footer__icon"
+          href={`mailto:${site.email}`}
+          aria-label="写信给我们"
+          title="写信给我们"
+        >
+          <Icon name="mail" size={17} />
+        </a>
+        <a class="site-footer__top-link" href="#top">
+          回到顶部
+          <Icon name="arrow-up" size={14} />
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin-top: clamp(4.5rem, 9vw, 8rem);
+    border-top: 1px solid var(--line);
+    background: color-mix(in oklab, var(--surface) 78%, transparent);
+  }
+
+  .site-footer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: radial-gradient(
+      circle,
+      color-mix(in oklab, var(--ink) 18%, transparent) 1px,
+      transparent 1.4px
+    );
+    background-size: 18px 18px;
+    opacity: 0.45;
+    -webkit-mask-image: radial-gradient(42% 70% at 88% 10%, #000, transparent);
+    mask-image: radial-gradient(42% 70% at 88% 10%, #000, transparent);
+  }
+
+  .site-footer__top {
+    display: grid;
+    gap: 3rem;
+    padding-block: clamp(3rem, 6vw, 4.75rem);
+  }
+
+  .site-footer__brand {
+    display: flex;
+    max-width: 26rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.15rem;
+  }
+
+  .site-footer__brand p {
+    font-size: 0.92rem;
+    line-height: 1.85;
+    color: var(--muted);
+  }
+
+  .site-footer__mail {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--accent);
+    transition: color 0.2s ease;
+  }
+
+  .site-footer__mail:hover {
+    color: var(--ink);
+  }
+
+  .site-footer__nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.25rem 1.5rem;
+  }
+
+  .site-footer__col-title {
+    margin-bottom: 1.05rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .site-footer__col ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .site-footer__col a {
+    font-size: 0.9rem;
+    color: var(--muted);
+    transition: color 0.2s ease;
+  }
+
+  .site-footer__col a:hover {
+    color: var(--ink);
+  }
+
+  .site-footer__bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding-block: 1.5rem 1.75rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  .site-footer__motto {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    color: var(--faint);
+  }
+
+  .site-footer__socials {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-left: -0.5rem;
+  }
+
+  .site-footer__icon {
+    display: inline-flex;
+    width: 2.2rem;
+    height: 2.2rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: var(--muted);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .site-footer__icon:hover {
+    background: var(--surface-muted);
+    color: var(--ink);
+  }
+
+  .site-footer__top-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-left: 0.75rem;
+    padding: 0.4rem 0.2rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    transition: color 0.2s ease;
+  }
+
+  .site-footer__top-link:hover {
+    color: var(--ink);
+  }
+
+  @media (min-width: 640px) {
+    .site-footer__nav {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .site-footer__bottom {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .site-footer__top {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.6fr);
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .site-footer__nav {
+      gap: 2rem;
+    }
+  }
+</style>

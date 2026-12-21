@@ -1,0 +1,151 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
+---
+
+<BaseLayout
+  title="页面未找到"
+  description="你访问的页面不存在，或者已经搬到了新的地址。回到日月联盟首页，或者去看看我们的开源项目。"
+  noindex
+>
+  <section class="not-found">
+    <div class="not-found__orbs" aria-hidden="true">
+      <span class="not-found__orb not-found__orb--sun"></span>
+      <span class="not-found__orb not-found__orb--moon"></span>
+    </div>
+    <div class="container not-found__inner" data-reveal>
+      <p class="eyebrow reveal"><span class="eyebrow__dot"></span>404 / LOST IN ORBIT</p>
+      <p class="not-found__code reveal" aria-hidden="true" style="--reveal-delay: 60ms">404</p>
+      <h1 class="not-found__title reveal" style="--reveal-delay: 100ms">
+        <span>这颗星，</span>
+        <span class="is-muted">暂时不在轨道上。</span>
+      </h1>
+      <p class="not-found__body reveal" style="--reveal-delay: 150ms">
+        你访问的页面不存在，或者已经搬到了新的地址。不妨回到首页，或者去看看我们的开源项目。
+      </p>
+      <div class="not-found__actions reveal" style="--reveal-delay: 200ms">
+        <a class="btn btn--primary" href="/">
+          回到首页
+          <Icon name="arrow-right" class="btn__icon btn__icon--arrow" />
+        </a>
+        <a class="btn btn--ghost" href="/projects/">浏览开源项目</a>
+      </div>
+      <nav class="not-found__links reveal" aria-label="常用页面" style="--reveal-delay: 250ms">
+        <a href="/about/">联盟理念</a>
+        <a href="/#collaborate">协作方式</a>
+        <a href="/join/">申请加入</a>
+        <a href="/about/#faq">常见问题</a>
+      </nav>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-block: clamp(4.5rem, 11vw, 8.5rem);
+  }
+
+  .not-found__orbs {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: -1;
+    width: min(760px, 92vw);
+    aspect-ratio: 1;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+  }
+
+  .not-found__orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(6px);
+  }
+
+  .not-found__orb--sun {
+    top: 16%;
+    left: 24%;
+    width: 210px;
+    height: 210px;
+    background: radial-gradient(circle at 34% 30%, #ffd88a, #ec9728 72%);
+    opacity: 0.32;
+  }
+
+  .not-found__orb--moon {
+    right: 22%;
+    bottom: 14%;
+    width: 240px;
+    height: 240px;
+    background: radial-gradient(circle at 34% 30%, #8f9cff, #2f40b0 74%);
+    opacity: 0.28;
+  }
+
+  .not-found__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.1rem;
+    text-align: center;
+  }
+
+  .not-found__code {
+    font-family: var(--font-mono);
+    font-size: clamp(0.78rem, 1.2vw, 0.9rem);
+    font-weight: 500;
+    letter-spacing: 0.42em;
+    color: var(--accent);
+    text-indent: 0.42em;
+  }
+
+  .not-found__title {
+    font-size: clamp(2.5rem, 6.4vw, 4.6rem);
+    line-height: 1.16;
+    letter-spacing: -0.015em;
+  }
+
+  .not-found__title > span {
+    display: block;
+  }
+
+  .not-found__title .is-muted {
+    color: var(--muted);
+  }
+
+  .not-found__body {
+    max-width: 34em;
+    font-size: clamp(0.98rem, 1.25vw, 1.08rem);
+    line-height: 1.9;
+    color: var(--muted);
+  }
+
+  .not-found__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.8rem;
+    margin-top: 0.5rem;
+  }
+
+  .not-found__links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1.5rem;
+    margin-top: 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+
+  .not-found__links a {
+    transition: color 0.2s ease;
+  }
+
+  .not-found__links a:hover {
+    color: var(--ink);
+  }
+</style>

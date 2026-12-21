@@ -1,0 +1,31 @@
+---
+import CopyButton from "./CopyButton.astro";
+
+interface Props {
+  command: string;
+  title?: string;
+  variant?: "light" | "dark";
+  prompt?: string;
+  class?: string;
+}
+
+const {
+  command,
+  title = "terminal",
+  variant = "light",
+  prompt = "$",
+  class: className,
+} = Astro.props;
+---
+
+<div class:list={["code-window", variant === "dark" && "code-window--dark", className]}>
+  <div class="code-window__bar">
+    <span class="code-window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="code-window__title">{title}</span>
+    <CopyButton value={command} label={`复制命令：${command}`} />
+  </div>
+  <div class="code-window__body">
+    <span class="code-window__prompt" aria-hidden="true">{prompt}</span>
+    <code class="code-window__code">{command}</code>
+  </div>
+</div>

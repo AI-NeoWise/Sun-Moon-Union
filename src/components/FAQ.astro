@@ -1,0 +1,33 @@
+---
+import Icon from "./Icon.astro";
+
+interface Props {
+  items: { question: string; answer: string }[];
+  name?: string;
+  openFirst?: boolean;
+  class?: string;
+}
+
+const { items, name = "faq", openFirst = true, class: className } = Astro.props;
+---
+
+<div class:list={["faq-list", className]} data-reveal>
+  {
+    items.map((item, index) => (
+      <details
+        class="faq-item reveal"
+        name={name}
+        open={openFirst && index === 0}
+        style={`--reveal-delay: ${index * 50}ms`}
+      >
+        <summary>
+          <span>{item.question}</span>
+          <span class="faq-item__icon" aria-hidden="true"><Icon name="plus" size={14} /></span>
+        </summary>
+        <div class="faq-item__answer">
+          <p>{item.answer}</p>
+        </div>
+      </details>
+    ))
+  }
+</div>

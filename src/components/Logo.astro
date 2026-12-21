@@ -1,0 +1,100 @@
+---
+interface Props {
+  href?: string;
+  class?: string;
+  markOnly?: boolean;
+  markSize?: number;
+}
+
+const { href, class: className, markOnly = false, markSize = 34 } = Astro.props;
+const Tag = href ? "a" : "div";
+---
+
+<Tag
+  class:list={["logo", className]}
+  href={href}
+  aria-label={href ? "日月联盟 Sun-Moon Union 首页" : undefined}
+>
+  <span class="logo__mark" aria-hidden="true" style={`--mark-size:${markSize}px`}>
+    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="smu-sun-grad" x1="8" y1="11" x2="28" y2="38" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#ffd07a"></stop>
+          <stop offset="1" stop-color="#ec9728"></stop>
+        </linearGradient>
+        <linearGradient id="smu-moon-grad" x1="22" y1="10" x2="42" y2="39" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#6b7bf0"></stop>
+          <stop offset="1" stop-color="#2f40b0"></stop>
+        </linearGradient>
+      </defs>
+      <circle cx="18.5" cy="24" r="12.5" fill="url(#smu-sun-grad)"></circle>
+      <circle cx="29.5" cy="24" r="12.5" fill="url(#smu-moon-grad)"></circle>
+      <path
+        d="M29.5 11.5a12.5 12.5 0 0 1 0 25"
+        stroke="rgba(255,255,255,0.28)"
+        stroke-width="1"
+        stroke-linecap="round"
+      ></path>
+      <circle cx="37.2" cy="11.5" r="1.35" fill="#f3a83a"></circle>
+    </svg>
+  </span>
+  {
+    !markOnly && (
+      <span class="logo__text">
+        <span class="logo__name">日月联盟</span>
+        <span class="logo__en">Sun-Moon Union</span>
+      </span>
+    )
+  }
+</Tag>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.62rem;
+    color: var(--ink);
+    line-height: 1;
+    text-decoration: none;
+  }
+
+  .logo__mark {
+    display: inline-flex;
+    width: var(--mark-size);
+    height: var(--mark-size);
+    flex: none;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .logo__mark svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .logo__text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.22rem;
+    min-width: 0;
+  }
+
+  .logo__name {
+    font-family: var(--font-serif);
+    font-size: 1.06rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  .logo__en {
+    font-family: var(--font-mono);
+    font-size: 0.53rem;
+    font-weight: 500;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+</style>
