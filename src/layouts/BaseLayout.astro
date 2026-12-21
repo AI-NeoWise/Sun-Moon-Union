@@ -9,6 +9,7 @@ import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { site } from "../data/site";
+import { withBase } from "../lib/paths";
 
 interface Props {
   title?: string;
@@ -27,30 +28,32 @@ const {
 const pageTitle = title
   ? `${title} · ${site.name} ${site.nameEn}`
   : `${site.name} ${site.nameEn} — ${site.tagline}`;
-const canonical = new URL(Astro.url.pathname, site.url).href;
-const ogImage = new URL(image, site.url).href;
+const siteUrl = Astro.site ?? new URL(site.url);
+const siteRoot = new URL(withBase("/"), siteUrl).href.replace(/\/$/, "");
+const canonical = new URL(Astro.url.pathname, siteUrl).href;
+const ogImage = new URL(withBase(image), siteUrl).href;
 
 const jsonLd = JSON.stringify({
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Organization",
-      "@id": `${site.url}/#organization`,
+      "@id": `${siteRoot}/#organization`,
       name: site.name,
       alternateName: site.nameEn,
-      url: site.url,
-      logo: `${site.url}/favicon.svg`,
+      url: siteRoot,
+      logo: `${siteRoot}/favicon.svg`,
       email: site.email,
       description: site.description,
       sameAs: [site.github],
     },
     {
       "@type": "WebSite",
-      "@id": `${site.url}/#website`,
-      url: site.url,
+      "@id": `${siteRoot}/#website`,
+      url: siteRoot,
       name: `${site.name} ${site.nameEn}`,
       inLanguage: "zh-CN",
-      publisher: { "@id": `${site.url}/#organization` },
+      publisher: { "@id": `${siteRoot}/#organization` },
     },
   ],
 }).replace(/</g, "\\u003c");
@@ -68,9 +71,9 @@ const jsonLd = JSON.stringify({
     {noindex && <meta name="robots" content="noindex, nofollow" />}
 
     <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/favicon.svg" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")} />
+    <link rel="apple-touch-icon" href={withBase("/favicon.svg")} />
+    <link rel="sitemap" href={withBase("/sitemap-index.xml")} />
 
     <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#090b13" media="(prefers-color-scheme: dark)" />

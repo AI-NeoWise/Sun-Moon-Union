@@ -39,13 +39,30 @@ src/
     content.ts    联盟原则、公约、FAQ、协作方式、加入流程等文案
   layouts/
     BaseLayout.astro  HTML 外壳、SEO、主题切换、移动菜单、滚动 reveal 脚本
-  pages/          各路由页面
+  lib/
+    paths.ts       withBase / stripBase，用于在子路径部署时改写站内链接
+  pages/          各路由页面（含动态生成的 robots.txt）
   styles/
     global.css    设计令牌（浅/深色）、按钮、标签、面板等共享样式
 public/
-  favicon.svg、og.png、robots.txt
+  favicon.svg、og.png
 scripts/
   generate-og.mjs 用 sharp 从 SVG 生成 public/og.png
+```
+
+## 部署（GitHub Pages）
+
+推送到 `main` 后，`.github/workflows/deploy.yml` 会自动构建并发布到 GitHub Pages：
+
+- 线上地址：<https://ai-neowise.github.io/Sun-Moon-Union/>
+- 工作流通过 `SITE_URL` 与 `BASE_PATH` 环境变量设置站点地址与子路径，`astro.config.mjs` 读取后写入 `site` / `base`。
+- 如需绑定自定义域名（如 `sunmoonunion.org`），把工作流中的 `SITE_URL` 改为自定义域名、`BASE_PATH` 改为 `/`，并在仓库 Pages 设置中配置 Custom domain。
+
+本地模拟 Pages 构建：
+
+```bash
+# PowerShell
+$env:SITE_URL="https://ai-neowise.github.io"; $env:BASE_PATH="/Sun-Moon-Union/"; npm run build
 ```
 
 ## 示例数据

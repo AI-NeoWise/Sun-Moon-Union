@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Icon from "../components/Icon.astro";
+import { withBase } from "../lib/paths";
 ---
 
 <BaseLayout
@@ -24,17 +25,17 @@ import Icon from "../components/Icon.astro";
         你访问的页面不存在，或者已经搬到了新的地址。不妨回到首页，或者去看看我们的开源项目。
       </p>
       <div class="not-found__actions reveal" style="--reveal-delay: 200ms">
-        <a class="btn btn--primary" href="/">
+        <a class="btn btn--primary" href={withBase("/")}>
           回到首页
           <Icon name="arrow-right" class="btn__icon btn__icon--arrow" />
         </a>
-        <a class="btn btn--ghost" href="/projects/">浏览开源项目</a>
+        <a class="btn btn--ghost" href={withBase("/projects/")}>浏览开源项目</a>
       </div>
       <nav class="not-found__links reveal" aria-label="常用页面" style="--reveal-delay: 250ms">
-        <a href="/about/">联盟理念</a>
-        <a href="/#collaborate">协作方式</a>
-        <a href="/join/">申请加入</a>
-        <a href="/about/#faq">常见问题</a>
+        <a href={withBase("/about/")}>联盟理念</a>
+        <a href={withBase("/#collaborate")}>协作方式</a>
+        <a href={withBase("/join/")}>申请加入</a>
+        <a href={withBase("/about/#faq")}>常见问题</a>
       </nav>
     </div>
   </section>

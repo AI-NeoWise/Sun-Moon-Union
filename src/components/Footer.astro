@@ -2,6 +2,7 @@
 import Logo from "./Logo.astro";
 import Icon from "./Icon.astro";
 import { footerColumns, site } from "../data/site";
+import { withBase } from "../lib/paths";
 
 const year = new Date().getFullYear();
 ---
@@ -10,7 +11,7 @@ const year = new Date().getFullYear();
   <div class="container">
     <div class="site-footer__top">
       <div class="site-footer__brand">
-        <Logo href="/" markSize={38} />
+        <Logo href={withBase("/")} markSize={38} />
         <p>
           一个主张「产品与知识产权独立、流量共享」的技术交流与商业合作社区。各自发光，彼此照亮。
         </p>
@@ -29,7 +30,7 @@ const year = new Date().getFullYear();
                 {column.links.map((link) => (
                   <li>
                     <a
-                      href={link.href}
+                      href={withBase(link.href)}
                       target={link.href.startsWith("http") ? "_blank" : undefined}
                       rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
                     >

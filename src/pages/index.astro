@@ -10,6 +10,7 @@ import CTASection from "../components/CTASection.astro";
 import { featuredProjects, projectStats } from "../data/projects";
 import { principles, stats, steps, personas, faqs } from "../data/content";
 import { site } from "../data/site";
+import { withBase } from "../lib/paths";
 
 const fields = [
   "AI 工程化",
@@ -42,11 +43,11 @@ const fields = [
           <strong>产品与知识产权独立、流量共享</strong>——不持股、不控制，让每个团队先成为自己的太阳，再彼此映照。
         </p>
         <div class="hero__actions reveal" style="--reveal-delay: 210ms">
-          <a class="btn btn--primary" href="/join/">
+          <a class="btn btn--primary" href={withBase("/join/")}>
             申请加入
             <Icon name="arrow-right" class="btn__icon btn__icon--arrow" />
           </a>
-          <a class="btn btn--ghost" href="/projects/">浏览开源项目</a>
+          <a class="btn btn--ghost" href={withBase("/projects/")}>浏览开源项目</a>
         </div>
         <ul class="hero__chips reveal" style="--reveal-delay: 280ms">
           <li><Icon name="shield" size={15} />产品与知识产权独立</li>
@@ -168,11 +169,11 @@ const fields = [
         </div>
 
         <div class="projects__foot reveal" data-reveal>
-          <a class="btn btn--ghost" href="/projects/">
+          <a class="btn btn--ghost" href={withBase("/projects/")}>
             全部 {projectStats.total} 个项目
             <Icon name="arrow-right" class="btn__icon btn__icon--arrow" />
           </a>
-          <a class="text-link" href="/projects/#contribute">
+          <a class="text-link" href={withBase("/projects/#contribute")}>
             参与开源共建
             <Icon name="arrow-right" class="text-link__icon" />
           </a>
@@ -277,7 +278,7 @@ const fields = [
             关于产权、流量与合作边界，最常被问到的问题都在这里。还有别的疑问，直接写信问我们。
           </p>
           <div class="faq__actions reveal" data-reveal>
-            <a class="btn btn--primary" href="/join/">
+            <a class="btn btn--primary" href={withBase("/join/")}>
               申请加入
               <Icon name="arrow-right" class="btn__icon btn__icon--arrow" />
             </a>

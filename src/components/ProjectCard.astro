@@ -2,6 +2,7 @@
 import ProjectArt from "./ProjectArt.astro";
 import Icon from "./Icon.astro";
 import type { Project } from "../data/projects";
+import { withBase } from "../lib/paths";
 
 interface Props {
   project: Project;
@@ -16,7 +17,7 @@ const tone =
     : project.status === "孵化中"
       ? "incubating"
       : "stable";
-const href = `/projects/${project.slug}/`;
+const href = withBase(`/projects/${project.slug}/`);
 ---
 
 <article

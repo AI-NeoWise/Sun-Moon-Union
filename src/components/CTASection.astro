@@ -1,6 +1,7 @@
 ---
 import Logo from "./Logo.astro";
 import Icon from "./Icon.astro";
+import { withBase } from "../lib/paths";
 
 interface Props {
   eyebrow?: string;
@@ -30,11 +31,11 @@ const {
       <h2 class="cta-panel__title reveal" id="cta-title" style="--reveal-delay: 70ms">{title}</h2>
       <p class="cta-panel__body reveal" style="--reveal-delay: 130ms">{body}</p>
       <div class="cta-panel__actions reveal" style="--reveal-delay: 190ms">
-        <a class="btn btn--light" href={primaryHref}>
+        <a class="btn btn--light" href={withBase(primaryHref)}>
           {primaryLabel}
           <Icon name="arrow-right" class="btn__icon btn__icon--arrow" />
         </a>
-        <a class="text-link text-link--inverse" href={secondaryHref}>
+        <a class="text-link text-link--inverse" href={withBase(secondaryHref)}>
           {secondaryLabel}
           <Icon name="arrow-right" class="text-link__icon" />
         </a>

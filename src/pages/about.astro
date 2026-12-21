@@ -5,6 +5,7 @@ import SectionHeading from "../components/SectionHeading.astro";
 import FAQ from "../components/FAQ.astro";
 import CTASection from "../components/CTASection.astro";
 import { principles, charter, faqs } from "../data/content";
+import { withBase } from "../lib/paths";
 
 const description =
   "了解日月联盟的双星原则与联盟公约：产品与知识产权归成员独立所有，不持股、不控制；流量共享，自愿连接、可追踪、不截流。";
@@ -27,11 +28,11 @@ const description =
           日月联盟（Sun-Moon Union）是一个技术交流与商业合作社区。我们把独立开发者、开源项目与小产品团队连接起来，用清晰的边界和自愿的协作，让好产品被更多人看见。
         </p>
         <div class="page-hero__actions reveal" style="--reveal-delay: 200ms">
-          <a class="btn btn--primary" href="/join/">
+          <a class="btn btn--primary" href={withBase("/join/")}>
             申请加入
             <Icon name="arrow-right" class="btn__icon btn__icon--arrow" />
           </a>
-          <a class="btn btn--ghost" href="/projects/">看看我们的开源项目</a>
+          <a class="btn btn--ghost" href={withBase("/projects/")}>看看我们的开源项目</a>
         </div>
         <nav class="page-hero__pills reveal" aria-label="本页目录" style="--reveal-delay: 250ms">
           <a href="#principles"><Icon name="sun" size={14} />双星原则</a>

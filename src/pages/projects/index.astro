@@ -4,6 +4,7 @@ import Icon from "../../components/Icon.astro";
 import ProjectCard from "../../components/ProjectCard.astro";
 import { categories, projects, projectStats } from "../../data/projects";
 import { site } from "../../data/site";
+import { withBase } from "../../lib/paths";
 
 const description =
   "日月联盟开源项目：Lumen UI 组件库、Relay 模型网关、Tide 文档站、Atlas 发布面板、Prism 遥测清洗层与 Orbit 工作流引擎。可自托管、可替换、可带走。";
@@ -120,7 +121,7 @@ const ways = [
               <Icon name="github" size={17} />
               在 GitHub 上查看
             </a>
-            <a class="text-link" href="/join/#apply">
+            <a class="text-link" href={withBase("/join/#apply")}>
               加入共建者社群
               <Icon name="arrow-right" class="text-link__icon" />
             </a>
